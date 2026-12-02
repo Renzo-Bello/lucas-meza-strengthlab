@@ -1,0 +1,58 @@
+.trainer-page main { max-width: 1080px; margin-inline: auto; }
+.trainer-page .intro h1 { margin-bottom: 8px; }
+.trainer-intro { gap: 20px; }
+.trainer-status { max-width: 18ch; text-align: right; color: var(--gold); font: 11px/1.4 var(--mono); }
+.coach-link { display: inline-flex; align-items: center; text-decoration: none; }
+.trainer-section-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.trainer-section-top h2 { margin: 0; font-size: 24px; }
+.trainer-card, .trainer-day { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 14px; }
+.trainer-day > summary, .trainer-ex > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.trainer-day > summary::-webkit-details-marker, .trainer-ex > summary::-webkit-details-marker { display: none; }
+.trainer-day > summary::after, .trainer-ex > summary::after { content: '+'; color: var(--gold); margin-left: auto; }
+.trainer-day[open] > summary::after, .trainer-ex[open] > summary::after { content: '−'; }
+.trainer-day > summary strong { font-size: 18px; }
+.trainer-page .summary-count { margin-left: auto; color: var(--muted); font: 11px var(--mono); }
+.trainer-page .summary-count + span { color: var(--gold); }
+.trainer-grid, .trainer-block-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+.trainer-day > .trainer-grid { margin: 14px 0 20px; }
+.trainer-page label:not(.file) { display: grid; gap: 4px; font-size: 12px; color: var(--muted); min-width: 0; }
+.trainer-page input:not([type=file]), .trainer-page select, .trainer-page textarea { width: 100%; min-width: 0; }
+.trainer-page textarea { resize: vertical; }
+.trainer-ex { border-top: 1px solid var(--line); padding: 6px 0; }
+.trainer-ex > summary strong { overflow-wrap: anywhere; font-size: 14px; }
+.trainer-ex-content { padding: 10px 0 14px; }
+.trainer-ex-actions, .trainer-block-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.trainer-block { margin: 14px 0 10px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.trainer-block-fields { grid-template-columns: minmax(0,1fr) minmax(55px,0.5fr) minmax(0,1fr) auto; align-items: end; }
+.trainer-rpe { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+.trainer-add, .trainer-publish { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 8px; }
+.trainer-add { margin-top: 16px; }
+#publicar { scroll-margin-top: 16px; margin-top: 28px; }
+#publicar h2, .trainer-card h3 { margin-top: 0; }
+.trainer-inline-link, .trainer-page footer a { color: var(--gold); text-underline-offset: 4px; }
+.trainer-publish { margin-top: 6px; }
+#publish-status { overflow-wrap: anywhere; }
+#publish-status[data-error=true], #history-status[data-error=true] { color: #f4a49a; }
+.history-import { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.history-import .file { white-space: nowrap; cursor: pointer; }
+.history-import p { margin: 0; }
+.trainer-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
+.trainer-stats .trainer-card { margin: 0; }
+.trainer-stats strong { display: block; color: var(--gold); font: 500 21px var(--mono); }
+.trainer-stats span { color: var(--muted); font-size: 12px; }
+.trainer-session { border-top: 1px solid var(--line); padding: 9px 0; }
+.trainer-session summary { cursor: pointer; padding: 7px 0; }
+.trainer-history-list { padding-left: 18px; }
+.trainer-chart { width: min(100%, 580px); height: auto; display: block; margin: 10px 0 0; }
+@media (max-width: 620px) {
+  .trainer-grid, .trainer-block-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .trainer-publish { grid-template-columns: minmax(0,1fr); }
+  .trainer-card, .trainer-day { padding: 14px; }
+  .trainer-section-top h2 { font-size: 20px; }
+  .trainer-day > summary strong { font-size: 15px; }
+  .trainer-page .summary-count { font-size: 10px; }
+  .trainer-rpe { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .trainer-stats { gap: 7px; }
+  .trainer-stats strong { font-size: 16px; }
+  .history-import { flex-wrap: wrap; }
+}

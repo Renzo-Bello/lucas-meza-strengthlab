@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0D0D0D"><meta name="description" content="Programa de entrenamiento de Lucas Meza. Registro de cargas y peso corporal."><meta name="robots" content="noindex"><title>Lucas Meza · StrengthLab</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css?v=lucas-w1"><script src="exercise-media.js?v=lucas-w1" defer></script><script src="program-config.js?v=lucas-w1" defer></script><script src="published-program.js?v=lucas-w1" defer></script><script src="routine.js?v=lucas-w1" defer></script><script src="exercise-swaps.js?v=lucas-w1" defer></script><script src="technique.js?v=lucas-w1" defer></script><script src="vendor/jspdf.umd.min.js?v=lucas-w1" defer></script><script src="vendor/jspdf.plugin.autotable.min.js?v=lucas-w1" defer></script><link rel="stylesheet" href="cloud.css?v=lucas-w1"><script src="plan.js?v=lucas-w1" defer></script><script src="progress.js?v=lucas-w1" defer></script><script src="local.js?v=lucas-w1" defer></script><script src="muscles.js?v=lucas-w1" defer></script><script src="app.js?v=lucas-w1" defer></script><script src="reports.js?v=lucas-w1" defer></script><script src="editor.js?v=lucas-w1" defer></script><script src="onboarding.js?v=lucas-w1" defer></script></head>
+<body><header><a class="brand" href="#inicio" aria-label="StrengthLab Inicio">STRENGTH<span>LAB</span></a><div class="athlete"><span class="avatar">LM</span><span>Lucas Meza</span></div></header>
+<main id="workspace"><div class="account-bar"><span id="account-role">Registros guardados en este navegador</span><div><a class="quiet coach-panel-link" href="coach.html">Panel del entrenador</a><button id="show-guide" class="quiet">Guía rápida</button></div></div><div id="sync-alert" role="status" hidden></div><section class="intro"><div><h1>Lucas Meza</h1><p class="plan-meta">INTRODUCCIÓN A LA FUERZA · SEMANA 1 DE 12 · 5 SESIONES</p></div></section>
+<nav id="main-nav" aria-label="Secciones">
+  <button data-tab="inicio" class="active" aria-current="page">Inicio</button>
+  <button data-tab="registro" aria-current="false">Registro</button>
+  <button data-tab="progreso" aria-current="false">Progreso</button>
+  <button data-tab="reporte" aria-current="false">Reporte</button>
+</nav>
+<section id="inicio" aria-labelledby="home-title">
+  <div class="section-top home-summary">
+    <div>
+      <h2 id="home-title">Tu programa de entrenamiento</h2>
+      <p id="program-overview" class="muted">Objetivo del bloque: mejorar banca, sentadilla y fondos. Descanso o actividad suave el sábado y el domingo.</p>
+    </div>
+  </div>
+  <div id="home-week" class="days" aria-label="Entrenar un día de la semana"></div>
+  <div class="home-resources">
+    <article class="home-resource">
+      <h3>Nutrición</h3>
+      <p class="muted">Abre NutriChat para llevar tu diario de comidas.</p>
+      <div class="home-actions">
+        <a class="primary" href="https://renzo-bello.github.io/nutrichat-strengthlab/#diary" target="_blank" rel="noopener noreferrer">Abrir NutriChat ↗</a>
+        <a class="resource-repo" href="https://github.com/Renzo-Bello/nutrichat-strengthlab" target="_blank" rel="noopener noreferrer">Repositorio de nutrición ↗</a>
+      </div>
+    </article>
+    <article class="home-resource">
+      <h3>Registro de entrenamiento</h3>
+      <p class="muted">Consulta la pauta del día y anota tus series, cargas y RPE real.</p>
+      <div class="home-actions">
+        <a class="primary" href="#registro">Registrar sesión</a>
+        <a class="resource-repo" href="https://github.com/Renzo-Bello/lucas-meza-strengthlab" target="_blank" rel="noopener noreferrer">Repositorio de entrenamiento ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="coach" hidden><div class="section-top"><div><p class="eyebrow">PAUTA DEL ENTRENADOR</p><h2>Pauta y videos de referencia</h2></div><button id="close-editor" class="quiet">Volver al registro</button></div><p class="muted">Edita las series, repeticiones, RPE y videos por día. Para editar los rangos de la primera serie y los back off, sepáralos con una barra, por ejemplo «5 / 6–8». Las sesiones con registros conservan su pauta original.</p><p class="note">La pauta se guarda en este navegador. Usa «Crear enlace para Lucas» para compartir los ajustes. El enlace aplica los ajustes en el navegador de Lucas.</p><form id="plan-form"><div id="plan-fields"></div><div class="editor-actions"><button class="primary" type="submit">Guardar pauta</button><button class="quiet" id="share-plan" type="button">Crear enlace para Lucas ↗</button><button class="quiet" id="export-plan" type="button">Descargar pauta</button><label class="quiet file">Importar pauta<input id="import-plan" type="file" accept="application/json"></label></div><p id="plan-status" role="status"></p><div id="plan-link-box" hidden><label>Enlace para Lucas<textarea id="plan-link" rows="3" readonly></textarea></label><button id="copy-plan-link" type="button" class="quiet">Copiar enlace</button></div></form></section><section id="registro" hidden><div class="section-top"><div><h2>Registro</h2><p id="session-period" class="period-caption"></p></div><label class="date-label">Fecha de sesión<input type="date" id="date" required></label></div><div class="days" id="days"></div><div class="session-head"><div><h3 id="day-title"></h3><p class="muted" id="day-description"></p></div><span id="completion" class="mono"></span></div><div class="meter"><i id="meter"></i></div><p class="help">Descansa 3–5 minutos entre series de los básicos. En las dominadas en clúster, haz una repetición cada 30 segundos.</p><aside class="care-note"><strong>Antes de entrenar</strong><p>Calienta 5–8 minutos y haz aproximaciones antes de banca, sentadilla y fondos. Registra solo las series de trabajo.</p><a class="quiet" href="https://youtube.com/shorts/EfNOURx-2Nk" target="_blank" rel="noopener noreferrer">Ver calentamiento de tren superior ↗</a></aside><div class="effort-help"><button type="button" class="quiet" id="open-rpe-guide" aria-haspopup="dialog">Ver escala RPE ⓘ</button><p class="muted">Toca un RPE pautado para ver cuántas repeticiones deberían quedarte.</p></div><div id="exercises"></div><div class="session-footer"><p id="save-status" role="status">Guardado en este navegador</p><button id="finish" class="primary">Finalizar sesión <span>↗</span></button></div></section>
+<section id="progreso" hidden>
+  <div class="section-top"><h2>Progreso</h2></div>
+  <div class="progress-nav" role="group" aria-label="Áreas de progreso">
+    <button class="quiet active" type="button" data-progress-view="gimnasio" aria-controls="progreso-gimnasio" aria-pressed="true">Gimnasio y cargas</button>
+    <button class="quiet" type="button" data-progress-view="peso" aria-controls="progreso-peso" aria-pressed="false">Peso corporal</button>
+  </div>
+  <div id="progreso-gimnasio">
+    <div class="stats" id="stats"></div>
+    <div class="chart-card">
+      <label for="exercise-select" class="eyebrow">EVOLUCIÓN POR EJERCICIO</label>
+      <select id="exercise-select"></select>
+      <p class="muted">Mayor carga de una serie completada en cada sesión · kg</p>
+      <div id="chart"></div>
+    </div>
+    <div class="section-top">
+      <h3>Historial de sesiones</h3>
+      <button class="quiet" id="export">Descargar historial ↓</button>
+    </div>
+    <div id="history"></div>
+  </div>
+  <div id="progreso-peso" hidden>
+    <form id="weight-form" class="chart-card">
+      <h3>Registrar peso</h3>
+      <div class="weight-fields">
+        <label class="date-label" for="weight-date">Fecha<input id="weight-date" type="date" required></label>
+        <label class="date-label" for="weight-kg">Peso (kg)<input id="weight-kg" type="number" min="0.01" step="0.01" inputmode="decimal" required></label>
+        <button class="primary" type="submit">Guardar peso</button>
+      </div>
+      <p id="weight-status" role="status" hidden></p>
+    </form>
+    <div class="stats" id="weight-stats"></div>
+    <div class="chart-card">
+      <h3>Evolución del peso corporal</h3>
+      <p class="muted">Últimas 12 mediciones · kg</p>
+      <div id="weight-chart"></div>
+    </div>
+    <div class="section-top"><h3>Historial de peso</h3></div>
+    <div id="weight-history"></div>
+  </div>
+  <details class="backup">
+    <summary>Guardar o recuperar una copia</summary>
+    <p class="muted">La copia incluye tus sesiones, tu pauta y el historial de peso guardados en este navegador.</p>
+    <button class="quiet" id="backup">Descargar copia</button>
+    <label class="quiet file">Importar copia<input id="import" type="file" accept="application/json"></label>
+  </details>
+</section>
+<section id="reporte" hidden><div class="section-top"><h2>Reporte semanal</h2><span class="mono">BLOQUE DE 12 SEMANAS</span></div>
+<div class="report-controls"><div class="report-settings"><label class="date-label">Inicio del programa<input type="date" id="program-start" required></label><p class="muted">El reporte agrupa los registros en semanas a partir de esta fecha.</p></div><div class="months" aria-label="Mes del reporte"><button data-month="0">Mes 1</button><button data-month="1">Mes 2</button><button data-month="2">Mes 3</button></div><div id="report-weeks" class="report-weeks" aria-label="Semana del reporte"></div><div class="report-selection"><span id="report-range"></span><button id="generate-report" class="primary">Generar reporte ↗</button></div></div>
+<div id="report-output" aria-live="polite"><div class="empty">Selecciona una semana para generar su reporte.</div></div></section>
+<aside class="coach-contact"><div><p class="eyebrow">¿ALGUNA DUDA?</p><h3>Tu entrenador, a un mensaje.</h3></div><a class="quiet" href="https://wa.me/56957528873" target="_blank" rel="noopener noreferrer">Escríbele a Renzo por WhatsApp ↗</a></aside><footer><span>STRENGTHLAB / LUCAS MEZA</span><span class="muted">Registro local · Descarga tus copias</span></footer></main><dialog id="onboarding" aria-labelledby="welcome-title" aria-describedby="welcome-description"><div class="welcome-top"><p class="eyebrow">STRENGTHLAB · TU GUÍA</p><button id="welcome-skip" class="quiet" type="button">Ver después</button></div><div class="welcome-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="welcome-step" class="eyebrow" aria-live="polite"></p><h2 id="welcome-title" tabindex="-1"></h2><p id="welcome-description" class="muted"></p><div id="welcome-content"></div><div class="welcome-actions"><button id="welcome-back" class="quiet" type="button">Atrás</button><button id="start-training" class="primary" type="button">Siguiente →</button></div><p class="welcome-foot">Puedes volver a esta guía desde «Guía rápida».</p></dialog><dialog id="rpe-guide" aria-labelledby="rpe-guide-title">
+  <div class="rpe-guide-header">
+    <h2 id="rpe-guide-title">Escala RPE</h2>
+    <form method="dialog"><button class="quiet" type="submit" aria-label="Cerrar escala RPE" autofocus>Cerrar</button></form>
+  </div>
+  <p>El RPE mide el esfuerzo de cada serie. Estima cuántas repeticiones más podrías hacer con buena técnica al terminar.</p>
+  <dl class="rpe-guide-scale">
+    <div><dt>10</dt><dd>0 en reserva. La última repetición es la última que puedes completar bien.</dd></div>
+    <div><dt>9</dt><dd>Te queda 1 repetición.</dd></div>
+    <div><dt>7,5</dt><dd>Esfuerzo intermedio entre RPE 7 y 8.</dd></div><div><dt>8</dt><dd>Te quedan 2 repeticiones.</dd></div>
+    <div><dt>7</dt><dd>Te quedan unas 3 repeticiones.</dd></div>
+    <div><dt>6</dt><dd>Te quedan unas 4 repeticiones.</dd></div>
+    <div><dt>≤5</dt><dd>Esfuerzo ligero. Te quedan 5 o más repeticiones.</dd></div>
+  </dl>
+  <p class="note">La sentadilla del miércoles incluye un top set a RPE 8 y tres series con tempo a RPE 7,5.</p>
+</dialog>
+<dialog id="photo" aria-labelledby="photo-title"><button id="close-photo" aria-label="Cerrar detalle del ejercicio">×</button><img alt=""><div class="technique-content"><p id="photo-caption" class="eyebrow"></p><h2 id="photo-title"></h2><p class="rest-detail">Descanso recomendado: <strong id="photo-rest"></strong></p><div id="photo-muscles"></div><h3>Recomendación técnica</h3><ul id="photo-technique"></ul><p id="photo-coach-note" class="note" hidden></p></div></dialog><div id="toast" role="status" hidden></div></body></html>
