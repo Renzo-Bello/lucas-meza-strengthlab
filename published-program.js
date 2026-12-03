@@ -21,10 +21,10 @@ window.LUCAS_PROGRAM = {
               "reps": "5"
             }
           ],
-          "targetRir": [
-            "2",
-            "2",
-            "2"
+          "targetRpe": [
+            "8",
+            "8",
+            "8"
           ]
         },
         {
@@ -33,7 +33,7 @@ window.LUCAS_PROGRAM = {
           "image": "assets/ai-dominadas.jpg",
           "video": "",
           "body": true,
-          "note": "Peso corporal o Lastre. RIR 2",
+          "note": "Usa tu peso corporal o añade lastre para alcanzar el RPE pautado.",
           "intensity": "RPE",
           "blocks": [
             {
@@ -42,9 +42,9 @@ window.LUCAS_PROGRAM = {
               "reps": "6"
             }
           ],
-          "targetRir": [
-            "2",
-            "2"
+          "targetRpe": [
+            "8",
+            "8"
           ]
         },
         {
@@ -63,10 +63,10 @@ window.LUCAS_PROGRAM = {
               "reps": "8"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -85,10 +85,10 @@ window.LUCAS_PROGRAM = {
               "reps": "10"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -107,10 +107,10 @@ window.LUCAS_PROGRAM = {
               "reps": "8"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -128,9 +128,9 @@ window.LUCAS_PROGRAM = {
               "reps": "10"
             }
           ],
-          "targetRir": [
-            "2",
-            "2"
+          "targetRpe": [
+            "8",
+            "8"
           ]
         }
       ]
@@ -154,8 +154,8 @@ window.LUCAS_PROGRAM = {
               "reps": "AMRAP"
             }
           ],
-          "targetRir": [
-            "2"
+          "targetRpe": [
+            "8"
           ]
         },
         {
@@ -173,10 +173,10 @@ window.LUCAS_PROGRAM = {
               "reps": "6 a 8"
             }
           ],
-          "targetRir": [
-            "1",
-            "1",
-            "1"
+          "targetRpe": [
+            "9",
+            "9",
+            "9"
           ]
         },
         {
@@ -194,8 +194,8 @@ window.LUCAS_PROGRAM = {
               "reps": "6"
             }
           ],
-          "targetRir": [
-            "1"
+          "targetRpe": [
+            "9"
           ]
         },
         {
@@ -214,9 +214,9 @@ window.LUCAS_PROGRAM = {
               "reps": "8"
             }
           ],
-          "targetRir": [
-            "2",
-            "2"
+          "targetRpe": [
+            "8",
+            "8"
           ]
         },
         {
@@ -234,10 +234,10 @@ window.LUCAS_PROGRAM = {
               "reps": "10"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -255,10 +255,10 @@ window.LUCAS_PROGRAM = {
               "reps": "10"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         }
       ]
@@ -282,8 +282,8 @@ window.LUCAS_PROGRAM = {
               "reps": "5"
             }
           ],
-          "targetRir": [
-            "2"
+          "targetRpe": [
+            "8"
           ]
         },
         {
@@ -302,10 +302,10 @@ window.LUCAS_PROGRAM = {
               "reps": "5"
             }
           ],
-          "targetRir": [
-            "2.5",
-            "2.5",
-            "2.5"
+          "targetRpe": [
+            "7.5",
+            "7.5",
+            "7.5"
           ]
         },
         {
@@ -324,10 +324,10 @@ window.LUCAS_PROGRAM = {
               "reps": "8–10"
             }
           ],
-          "targetRir": [
-            "3",
-            "3",
-            "3"
+          "targetRpe": [
+            "7",
+            "7",
+            "7"
           ]
         },
         {
@@ -345,10 +345,10 @@ window.LUCAS_PROGRAM = {
               "reps": "10"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -366,10 +366,10 @@ window.LUCAS_PROGRAM = {
               "reps": "10"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -388,10 +388,10 @@ window.LUCAS_PROGRAM = {
               "reps": "10"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         }
       ]
@@ -415,8 +415,8 @@ window.LUCAS_PROGRAM = {
               "reps": "8"
             }
           ],
-          "targetRir": [
-            "1"
+          "targetRpe": [
+            "9"
           ]
         },
         {
@@ -435,9 +435,9 @@ window.LUCAS_PROGRAM = {
               "reps": "5"
             }
           ],
-          "targetRir": [
-            "2",
-            "2"
+          "targetRpe": [
+            "8",
+            "8"
           ]
         },
         {
@@ -455,10 +455,10 @@ window.LUCAS_PROGRAM = {
               "reps": "6"
             }
           ],
-          "targetRir": [
-            "3",
-            "3",
-            "3"
+          "targetRpe": [
+            "7",
+            "7",
+            "7"
           ]
         },
         {
@@ -477,10 +477,10 @@ window.LUCAS_PROGRAM = {
               "reps": "8"
             }
           ],
-          "targetRir": [
-            "2",
-            "2",
-            "2"
+          "targetRpe": [
+            "8",
+            "8",
+            "8"
           ]
         },
         {
@@ -499,10 +499,10 @@ window.LUCAS_PROGRAM = {
               "reps": "10"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -520,10 +520,10 @@ window.LUCAS_PROGRAM = {
               "reps": "8"
             }
           ],
-          "targetRir": [
-            "1",
-            "1",
-            "1"
+          "targetRpe": [
+            "9",
+            "9",
+            "9"
           ]
         }
       ]
@@ -547,9 +547,9 @@ window.LUCAS_PROGRAM = {
               "reps": "5"
             }
           ],
-          "targetRir": [
-            "2",
-            "2"
+          "targetRpe": [
+            "8",
+            "8"
           ]
         },
         {
@@ -567,9 +567,9 @@ window.LUCAS_PROGRAM = {
               "reps": "2"
             }
           ],
-          "targetRir": [
-            "2",
-            "2"
+          "targetRpe": [
+            "8",
+            "8"
           ]
         },
         {
@@ -588,10 +588,10 @@ window.LUCAS_PROGRAM = {
               "reps": "10"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -609,10 +609,10 @@ window.LUCAS_PROGRAM = {
               "reps": "8"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -630,10 +630,10 @@ window.LUCAS_PROGRAM = {
               "reps": "8"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         },
         {
@@ -651,10 +651,10 @@ window.LUCAS_PROGRAM = {
               "reps": "8"
             }
           ],
-          "targetRir": [
-            "0",
-            "0",
-            "0"
+          "targetRpe": [
+            "10",
+            "10",
+            "10"
           ]
         }
       ]

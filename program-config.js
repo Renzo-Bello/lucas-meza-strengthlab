@@ -3,7 +3,7 @@
 const ProgramConfig = (() => {
   const PREFIX = 'window.LUCAS_PROGRAM = ';
   const BLOCK_TYPES = ['Principal', 'Pull Basic', 'Técnica', 'Básico', 'Top set', 'Serie Bilbo', 'Back off', 'Accesorio', 'Abdominales'];
-  const RESERVE_VALUES = ['', '5+', '5', '4', '3.5', '3', '2.5', '2', '1.5', '1', '0.5', '0', 'F'];
+  const RPE_VALUES = ['', '1', '2', '3', '4', '≤5', '5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10F'];
   const ID = /^[-a-z0-9]+$/;
 
   function video(value) {
@@ -31,7 +31,7 @@ const ProgramConfig = (() => {
       }
       const ids = new Set();
       const exercises = day.exercises.map(exercise => {
-        const ex = exercise;
+        const ex = upgradeEffortRecord(exercise);
         if (!ex || typeof ex.id !== 'string' || !ID.test(ex.id) || ids.has(ex.id) ||
             !shortText(ex.name, 120) || typeof ex.note !== 'string' || ex.note.length > 800 ||
             typeof ex.body !== 'boolean' || typeof ex.image !== 'string' ||
@@ -50,14 +50,14 @@ const ProgramConfig = (() => {
           return {type: block.type, sets: block.sets, reps: block.reps.trim()};
         });
         const total = blocks.reduce((sum, block) => sum + block.sets, 0);
-        if (total > 8 || !Array.isArray(ex.targetRir) || ex.targetRir.length !== total ||
-            ex.targetRir.some(value => !RESERVE_VALUES.includes(value))) {
+        if (total > 8 || !Array.isArray(ex.targetRpe) || ex.targetRpe.length !== total ||
+            ex.targetRpe.some(value => !RPE_VALUES.includes(value))) {
           throw Error('Revisa el RPE de las series de ' + ex.name + '. El editor admite hasta ocho por ejercicio.');
         }
         return {
           id: ex.id, name: ex.name.trim(), image: ex.image, video: video(ex.video), body: ex.body,
           note: ex.note.trim(), intensity: 'RPE', ...(ex.tempo ? {tempo: ex.tempo} : {}),
-          blocks, targetRir: [...ex.targetRir],
+          blocks, targetRpe: [...ex.targetRpe],
         };
       });
       return {name: day.name.trim(), subtitle: day.subtitle.trim(), exercises};
@@ -84,11 +84,37 @@ const ProgramConfig = (() => {
   }
 
   function rpe(value) {
-    if (!value) return '—';
+    if (!RPE_VALUES.includes(value) || value === '') return '—';
+    if (value === '10F') return '10 · fallo';
+    return value.replace('.', ',');
+  }
+
+  // Older backups, shared plans and open coach tabs used inverse effort values.
+  function fromLegacyEffort(value) {
+    if (Array.isArray(value)) return value.map(fromLegacyEffort);
+    if (value === '') return '';
     if (value === '5+') return '≤5';
-    if (value === 'F') return '10 · fallo';
+    if (value === 'F') return '10F';
+    if (!['0', '0.5', '1', '1.5', '2', '2.5', '3', '3.5', '4', '5'].includes(String(value))) return null;
     return String(10 - Number(value));
   }
 
-  return {BLOCK_TYPES, RESERVE_VALUES, video, normalizeDays, normalize, parse, serialize, rpe};
+  function upgradeEffortRecord(record) {
+    if (!record || typeof record !== 'object' || Array.isArray(record)) return record;
+    for (const [oldKey, newKey] of [['targetRir', 'targetRpe'], ['rir', 'rpe']]) {
+      if (!Object.hasOwn(record, oldKey)) continue;
+      if (!Object.hasOwn(record, newKey)) record[newKey] = fromLegacyEffort(record[oldKey]);
+      delete record[oldKey];
+    }
+    if (record.note === 'Peso corporal o Lastre. RIR 2') {
+      record.note = 'Usa tu peso corporal o añade lastre para alcanzar el RPE pautado.';
+    }
+    return record;
+  }
+
+  function readSavedJSON(source) {
+    return JSON.parse(source, (_key, value) => upgradeEffortRecord(value));
+  }
+
+  return {BLOCK_TYPES, RPE_VALUES, video, normalizeDays, normalize, parse, serialize, rpe, readSavedJSON, upgradeEffortRecord};
 })();

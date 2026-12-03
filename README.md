@@ -16,6 +16,6 @@ El panel `coach.html` edita la pauta y publica `published-program.js` en el repo
 
 ## Criterios de transcripción
 
-Las series, repeticiones, RPE, tempos y notas proceden de RUTINA. En las tres discrepancias entre las columnas de RPE y RIR se presenta el RPE como objetivo. Las celdas originales están documentadas en el panel del entrenador. El jueves se tomó el movimiento de la fila 49. Los videos se asociaron por movimiento en la biblioteca para evitar cruces de enlaces entre ejercicios.
+Las series, repeticiones, RPE, tempos y notas proceden de RUTINA. La pauta toma el esfuerzo de la columna RPE. Cada serie permite registrar el RPE real. El jueves se tomó el movimiento de la fila 49. Los videos se asociaron por movimiento en la biblioteca para evitar cruces de enlaces entre ejercicios.
 
 Las imágenes de referencia proceden de las fichas StrengthLab del entrenador. Se incluyen los esquemas de grupos musculares en los ejercicios que carecen de fotografía específica. Las licencias de jsPDF y AutoTable están incluidas en los archivos distribuidos.

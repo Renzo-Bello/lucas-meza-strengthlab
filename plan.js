@@ -2,7 +2,7 @@
 
 const Plan = (() => {
   const REVISION = 1;
-  const RIR = ProgramConfig.RESERVE_VALUES;
+  const RPE = ProgramConfig.RPE_VALUES;
   const BLOCK_TYPES = ProgramConfig.BLOCK_TYPES;
 
   const key = (day, id) => day + ':' + id;
@@ -19,7 +19,7 @@ const Plan = (() => {
   function validDose(item) {
     return item && Number.isInteger(item.sets) && item.sets >= 1 && item.sets <= 8 &&
       typeof item.reps === 'string' && item.reps.length <= 60 &&
-      Array.isArray(item.rir) && item.rir.length === item.sets && item.rir.every(rir => RIR.includes(rir));
+      Array.isArray(item.rpe) && item.rpe.length === item.sets && item.rpe.every(rpe => RPE.includes(rpe));
   }
 
   function validate(input) {
@@ -30,12 +30,13 @@ const Plan = (() => {
       throw Error(`Pauta inválida para ${PROFILE.name}.`);
     }
 
-    const exercises = input.exercises.map(item => {
+    const exercises = input.exercises.map(raw => {
+      const item = ProgramConfig.upgradeEffortRecord(raw);
       if (!available.delete(item?.id) || !validDose(item) ||
           typeof item.video !== 'string' || (item.video && !safeVideo(item.video))) {
         throw Error('Revisa la intensidad y las direcciones de los videos.');
       }
-      return { id: item.id, sets: item.sets, reps: item.reps, rir: [...item.rir], video: safeVideo(item.video) };
+      return { id: item.id, sets: item.sets, reps: item.reps, rpe: [...item.rpe], video: safeVideo(item.video) };
     });
     return { version: 1, revision: REVISION, athlete: PROFILE.id, programId: PUBLISHED_PROGRAM_ID, exercises };
   }
@@ -45,9 +46,9 @@ const Plan = (() => {
       version: 1, revision: REVISION, athlete: PROFILE.id, programId: PUBLISHED_PROGRAM_ID,
       exercises: slots().map(({ id, ex }) => ({
         id,
-        sets: ex.targetRir.length,
+        sets: ex.targetRpe.length,
         reps: repsText(ex),
-        rir: [...ex.targetRir],
+        rpe: [...ex.targetRpe],
         video: ex.video,
       })),
     };
@@ -58,8 +59,8 @@ const Plan = (() => {
     const byId = new Map(clean.exercises.map(item => [item.id, item]));
     for (const { id, ex, base } of slots()) {
       const item = byId.get(id);
-      if (item.sets === ex.targetRir.length && item.reps === repsText(ex)) {
-        ex.targetRir = item.rir;
+      if (item.sets === ex.targetRpe.length && item.reps === repsText(ex)) {
+        ex.targetRpe = item.rpe;
         ex.video = item.video || EXERCISE_MEDIA[ex.id]?.video || '';
         continue;
       }
@@ -73,14 +74,14 @@ const Plan = (() => {
       if (hasBackOff) {
         ex.blocks.push({ type: backOff.type, sets: item.sets - 1, reps: ranges[1] || firstReps });
       }
-      ex.targetRir = item.rir;
+      ex.targetRpe = item.rpe;
       ex.video = item.video || EXERCISE_MEDIA[ex.id]?.video || '';
     }
     return clean;
   }
 
   function hasExerciseRecord(sets) {
-    return sets?.some(set => set && (set.kg !== '' || set.reps !== '' || (set.rir ?? '') !== '' || set.done)) ?? false;
+    return sets?.some(set => set && (set.kg !== '' || set.reps !== '' || (set.rpe ?? '') !== '' || set.done)) ?? false;
   }
 
   function hasRecord(session) {
@@ -112,10 +113,10 @@ const Plan = (() => {
   function decode(text) {
     if (text.length > 140000) throw Error('Enlace demasiado largo.');
     const bytes = Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0));
-    const input = JSON.parse(new TextDecoder().decode(bytes));
+    const input = ProgramConfig.readSavedJSON(new TextDecoder().decode(bytes));
     return validate(input);
   }
 
-  return { REVISION, RIR, BLOCK_TYPES, key, repsText, safeVideo, belongsToProgram, validate, current, apply, upgrade,
+  return { REVISION, RPE, BLOCK_TYPES, key, repsText, safeVideo, belongsToProgram, validate, current, apply, upgrade,
     forDay, routineForRevision, hasExerciseRecord, hasRecord, refreshEmptySessions, encode, decode };
 })();

@@ -31,7 +31,7 @@ function setStatus(message, error = false) {
 
 function recallDraft() {
   try {
-    const stored = JSON.parse(localStorage.getItem(draftKey));
+    const stored = ProgramConfig.readSavedJSON(localStorage.getItem(draftKey));
     if (stored?.baseId === baseId && Array.isArray(stored.days)) {
       draft = ProgramConfig.normalizeDays(stored.days);
       dirty = true;
@@ -47,13 +47,13 @@ function saveDraft() {
 }
 
 function rpeOptions(value) {
-  return ProgramConfig.RESERVE_VALUES.map(option => `<option value="${option}" ${option === value ? 'selected' : ''}>${ProgramConfig.rpe(option)}</option>`).join('');
+  return ProgramConfig.RPE_VALUES.map(option => `<option value="${option}" ${option === value ? 'selected' : ''}>${ProgramConfig.rpe(option)}</option>`).join('');
 }
 
 function renderBlock(ex,block,index) {
   const offset = blockStart(ex,index);
   const repFields = Array.from({length:block.sets},(_,series) => `<label>RPE serie ${offset + series + 1}
-    <select data-field="rpe" data-series="${offset + series}">${rpeOptions(ex.targetRir[offset + series])}</select>
+    <select data-field="rpe" data-series="${offset + series}">${rpeOptions(ex.targetRpe[offset + series])}</select>
   </label>`).join('');
   return `<fieldset class="trainer-block" data-block="${index}">
    <legend>Bloque ${index + 1}</legend>
@@ -135,12 +135,12 @@ dayContainer.addEventListener('change',event=>{
       return;
     }
     const start=blockStart(ex,blockIndex);
-    const previous=ex.targetRir.slice(start,start+block.sets);
-    const next=Array.from({length:sets},(_,i)=>previous[i]??previous.at(-1)??'0');
-    ex.targetRir.splice(start,block.sets,...next);
+    const previous=ex.targetRpe.slice(start,start+block.sets);
+    const next=Array.from({length:sets},(_,i)=>previous[i]??previous.at(-1)??'10');
+    ex.targetRpe.splice(start,block.sets,...next);
     block.sets=sets;
   }else if(field==='rpe'){
-    ex.targetRir[Number(input.dataset.series)]=value;
+    ex.targetRpe[Number(input.dataset.series)]=value;
   }else if(field==='type'||field==='reps'){
     block[field]=value;
   }else if(ex){
@@ -174,11 +174,11 @@ dayContainer.addEventListener('click',event=>{
     case 'add-block':
       if(blocksTotal(ex)>=8)return;
       ex.blocks.push({type:'Accesorio',sets:1,reps:'10'});
-      ex.targetRir.push('0');
+      ex.targetRpe.push('10');
       break;
     case 'remove-block':
       if(ex.blocks.length<2)return;
-      ex.targetRir.splice(blockStart(ex,blockIndex),block.sets);
+      ex.targetRpe.splice(blockStart(ex,blockIndex),block.sets);
       ex.blocks.splice(blockIndex,1);
       break;
     default: return;
@@ -328,7 +328,7 @@ function historyData(raw) {
         if(!entry||typeof entry!=='object'||!(Number.isFinite(entry.kg)||Number.isFinite(entry.reps)||entry.done))return;
         rows.push({name:names.get(id)||EXERCISE_CATALOG.get(id)?.name||id,index:index+1,
           kg:Number.isFinite(entry.kg)?entry.kg:null,reps:Number.isFinite(entry.reps)?entry.reps:null,
-          rpe:ProgramConfig.RESERVE_VALUES.includes(entry.rir)?ProgramConfig.rpe(entry.rir):'—',done:entry.done===true});
+          rpe:ProgramConfig.RPE_VALUES.includes(entry.rpe)?ProgramConfig.rpe(entry.rpe):'—',done:entry.done===true});
       });
     }
     if(rows.length||session.finished){
@@ -372,7 +372,7 @@ el('coach-backup').onchange=async event=>{
   if(!file)return;
   try{
     if(file.size>5000000)throw Error('El respaldo supera los 5 MB.');
-    renderHistory(historyData(JSON.parse(await file.text())));
+    renderHistory(historyData(ProgramConfig.readSavedJSON(await file.text())));
     status.dataset.error='false';
     status.textContent='Respaldo cargado en esta pestaña.';
   }catch(error){
