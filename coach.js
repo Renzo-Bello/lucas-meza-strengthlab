@@ -5,6 +5,7 @@ const safeText = value => String(value ?? '').replace(/[&<>"']/g, character => (
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
 })[character]);
 const draftKey = 'strengthlab-lucas-coach-draft-v1';
+const publishedBranch = 'gh-pages';
 const endpoint = 'https://api.github.com/repos/Renzo-Bello/lucas-meza-strengthlab/contents/published-program.js';
 const catalog = [...EXERCISE_CATALOG.values()].sort((a,b) => a.name.localeCompare(b.name, 'es'));
 const dayContainer = el('coach-days');
@@ -199,7 +200,7 @@ async function githubRequest(method,token,body) {
   const headers={Accept:'application/vnd.github+json'};
   if(token)headers.Authorization='Bearer '+token;
   if(body)headers['Content-Type']='application/json';
-  const response=await fetch(endpoint+(method==='GET'?'?ref=main':''),{
+  const response=await fetch(endpoint+(method==='GET'?'?ref='+publishedBranch:''),{
     method,headers,body:body?JSON.stringify(body):undefined,
     credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',
   });
@@ -276,7 +277,7 @@ el('publish-form').onsubmit=async event=>{
     setStatus('Publicando la pauta en GitHub…');
     await githubRequest('PUT',token,{
       message:'Actualizar la pauta de entrenamiento de Lucas',
-      content:encodeUtf8(ProgramConfig.serialize(program)),sha:file.sha,branch:'main',
+      content:encodeUtf8(ProgramConfig.serialize(program)),sha:file.sha,branch:publishedBranch,
     });
     token='';
     loadProgram(program);

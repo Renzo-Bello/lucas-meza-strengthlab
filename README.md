@@ -10,7 +10,7 @@ Semana 1 de un bloque de introducción a la fuerza de 12 semanas. Objetivo: mejo
 | Jueves | Empuje: fondos, fondos con pausa y press inclinado con mancuernas |
 | Viernes | Jalón: dominadas lastradas, espalda y bíceps |
 
-Abre `index.html` o ejecuta `python3 -m http.server 8000` en la raíz. En GitHub Pages, sirve la rama `main` desde la raíz. El registro del atleta, el historial de peso y los borradores del entrenador se guardan con claves propias de Lucas en el navegador. Exporta un respaldo en Progreso para cambiar de dispositivo.
+Abre `index.html` o ejecuta `python3 -m http.server 8000` en la raíz. GitHub Pages publica la raíz de `gh-pages`. El panel guarda las pautas en esa misma rama. El registro del atleta, el historial de peso y los borradores del entrenador se guardan con claves propias de Lucas en el navegador. Exporta un respaldo en Progreso para cambiar de dispositivo.
 
 El panel `coach.html` edita la pauta y publica `published-program.js` en el repositorio de Lucas con el permiso de GitHub del entrenador. Las sesiones ya registradas conservan una copia de su pauta.
 
