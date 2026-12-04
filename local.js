@@ -7,10 +7,7 @@
  initial.athlete=PROFILE.id;
  try { initial.bodyWeights=validateBodyWeights(initial.bodyWeights); }
  catch { initial.bodyWeights={};readError=true; }
- const now=new Date(),localToday=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
- const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
- initial.programStart ||= Object.values(initial.sessions).filter(Plan.hasRecord).map(s=>s.date).sort()[0] ||
-  [monday.getFullYear(),String(monday.getMonth()+1).padStart(2,'0'),String(monday.getDate()).padStart(2,'0')].join('-');
+ initial.programStart ||= PROGRAM_CALENDAR.firstWeekStart;
  if(PUBLISHED_PROGRAM_ID && initial.publishedProgramId!==PUBLISHED_PROGRAM_ID){
   if(initial.coachPlan&&!Plan.belongsToProgram(initial.coachPlan)){
    initial.previousCoachPlan=initial.coachPlan;

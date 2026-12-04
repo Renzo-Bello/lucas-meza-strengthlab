@@ -1,6 +1,6 @@
 # Lucas Meza · StrengthLab
 
-Semana 1 de un bloque de introducción a la fuerza de 12 semanas. Objetivo: mejorar el press banca, la sentadilla y los fondos. La pauta disponible es la de la primera semana.
+Lucas comenzó a usar la app en el mes 2, semana 4 de su bloque de 14 semanas de introducción a la fuerza. El registro parte el lunes 30 de noviembre de 2026. Los reportes cubren las semanas 4–7 en el mes 2, 8–11 en el mes 3 y 12–14 en el mes 4. La fecha de inicio se puede ajustar en Reporte semanal. El objetivo del bloque es mejorar el press banca, la sentadilla y los fondos.
 
 | Día | Sesión |
 | --- | --- |
@@ -18,4 +18,4 @@ El panel `coach.html` edita la pauta y publica `published-program.js` en el repo
 
 Las series, repeticiones, RPE, tempos y notas proceden de RUTINA. La pauta toma el esfuerzo de la columna RPE. Cada serie permite registrar el RPE real. El jueves se tomó el movimiento de la fila 49. Los videos se asociaron por movimiento en la biblioteca para evitar cruces de enlaces entre ejercicios.
 
-Las imágenes de referencia proceden de las fichas StrengthLab del entrenador. Se incluyen los esquemas de grupos musculares en los ejercicios que carecen de fotografía específica. Las licencias de jsPDF y AutoTable están incluidas en los archivos distribuidos.
+Los 30 ejercicios de la pauta incluyen una imagen de referencia. Las variantes con pausa, tempo o distinta carga comparten la imagen del movimiento. Las imágenes de sentadilla con barra baja y press militar unilateral sentado son ilustraciones generadas para estas fichas. Las fotos del jalón con agarre cerrado y del face pull proceden de [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), ejercicios `V-Bar_Pulldown` y `Face_Pull` ([licencia](IMAGE-LICENSE.md)). Las demás imágenes proceden de las fichas StrengthLab del entrenador. Las licencias de jsPDF y AutoTable están incluidas en los archivos distribuidos.

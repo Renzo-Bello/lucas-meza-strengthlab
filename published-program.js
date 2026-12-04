@@ -72,7 +72,7 @@ window.LUCAS_PROGRAM = {
         {
           "id": "jalon-cerrado",
           "name": "Jalón al pecho con agarre cerrado",
-          "image": "",
+          "image": "assets/jalon-cerrado.jpg",
           "video": "",
           "body": false,
           "note": "Sin impulso; controla el retorno.",
@@ -116,7 +116,7 @@ window.LUCAS_PROGRAM = {
         {
           "id": "face-pull",
           "name": "Face pull",
-          "image": "",
+          "image": "assets/face-pull.jpg",
           "video": "https://youtube.com/shorts/4otcO1StZHQ",
           "body": false,
           "note": "",
@@ -270,7 +270,7 @@ window.LUCAS_PROGRAM = {
         {
           "id": "sentadilla-low-bar",
           "name": "Sentadilla low bar",
-          "image": "",
+          "image": "assets/sentadilla-low-bar.jpg",
           "video": "https://youtube.com/shorts/O6kbqhP_tVE",
           "body": false,
           "note": "Serie pesada; profundidad consistente.",
@@ -289,7 +289,7 @@ window.LUCAS_PROGRAM = {
         {
           "id": "sentadilla-low-bar-tempo",
           "name": "Sentadilla low bar con tempo",
-          "image": "",
+          "image": "assets/sentadilla-low-bar.jpg",
           "video": "https://youtube.com/shorts/O6kbqhP_tVE",
           "body": false,
           "note": "Baja 8–12% del top set; mantén la técnica.",
@@ -464,7 +464,7 @@ window.LUCAS_PROGRAM = {
         {
           "id": "militar-unilateral",
           "name": "Press militar unilateral sentado",
-          "image": "",
+          "image": "assets/press-unilateral-sentado.jpg",
           "video": "",
           "body": false,
           "note": "Sin impulso.",

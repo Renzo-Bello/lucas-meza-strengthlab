@@ -13,7 +13,7 @@ const EXERCISE_MEDIA = Object.freeze({
     "video": "https://www.youtube.com/shorts/aQDXGq-bA5k"
   },
   "jalon-cerrado": {
-    "image": "",
+    "image": "assets/jalon-cerrado.jpg",
     "video": ""
   },
   "curl-inclinado": {
@@ -21,7 +21,7 @@ const EXERCISE_MEDIA = Object.freeze({
     "video": "https://youtube.com/shorts/CnKi1AOAE10"
   },
   "face-pull": {
-    "image": "",
+    "image": "assets/face-pull.jpg",
     "video": "https://youtube.com/shorts/4otcO1StZHQ"
   },
   "banca-bilbo": {
@@ -49,11 +49,11 @@ const EXERCISE_MEDIA = Object.freeze({
     "video": "https://youtube.com/shorts/1FjkhpZsaxc"
   },
   "sentadilla-low-bar": {
-    "image": "",
+    "image": "assets/sentadilla-low-bar.jpg",
     "video": "https://youtube.com/shorts/O6kbqhP_tVE"
   },
   "sentadilla-low-bar-tempo": {
-    "image": "",
+    "image": "assets/sentadilla-low-bar.jpg",
     "video": "https://youtube.com/shorts/O6kbqhP_tVE"
   },
   "peso-muerto-rumano": {
@@ -85,7 +85,7 @@ const EXERCISE_MEDIA = Object.freeze({
     "video": "https://www.youtube.com/watch?v=IP4oeKh1Sd4"
   },
   "militar-unilateral": {
-    "image": "",
+    "image": "assets/press-unilateral-sentado.jpg",
     "video": ""
   },
   "press-frances-z": {

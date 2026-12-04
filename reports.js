@@ -2,23 +2,40 @@
 const DAY_MS=86400000;
 const dayNumber=value=>Date.parse(value+'T00:00:00Z')/DAY_MS;
 const addDays=(value,n)=>new Date((dayNumber(value)+n)*DAY_MS).toISOString().slice(0,10);
-function programStart(){return state.programStart||recordedSessions()[0]?.date||today();}
-
-let reportIndex=Math.max(0,Math.min(11,Math.floor((dayNumber(today())-dayNumber(programStart()))/7)));
-function weekInfo(index){const start=addDays(programStart(),index*7);return {start,end:addDays(start,6),month:Math.floor(index/4)+1,week:index%4+1};}
+function programStart(){return state.programStart || PROGRAM_CALENDAR.firstWeekStart;}
+const lastReportIndex=PROGRAM_CALENDAR.totalWeeks-PROGRAM_CALENDAR.firstWeek;
+const weekIndexFor=value=>Math.floor((dayNumber(value)-dayNumber(programStart()))/7);
+const monthIndexFor=index=>Math.floor(index/PROGRAM_CALENDAR.weeksPerMonth);
+let reportIndex=Math.max(0,Math.min(lastReportIndex,weekIndexFor(today())));
+function weekInfo(index){
+ const start=addDays(programStart(),index*7);
+ return {start,end:addDays(start,6),month:PROGRAM_CALENDAR.firstMonth+monthIndexFor(index),week:PROGRAM_CALENDAR.firstWeek+index};
+}
+function periodLabel(w){return `Mes ${w.month} · Semana ${w.week} de ${PROGRAM_CALENDAR.totalWeeks}`;}
 function weekSessions(index){const w=weekInfo(index);return recordedSessions().filter(s=>s.date>=w.start&&s.date<=w.end);}
-function updatePeriodCaption(){const i=Math.floor((dayNumber(date)-dayNumber(programStart()))/7);$('session-period').textContent=i>=0&&i<12?`Mes ${Math.floor(i/4)+1} / Semana ${i%4+1}`:'Fuera de las 12 semanas del programa';}
+function periodForDate(value){
+ const i=weekIndexFor(value);
+ if(i<0)return 'Antes del inicio del registro en la app';
+ if(i>lastReportIndex)return `Bloque de ${PROGRAM_CALENDAR.totalWeeks} semanas finalizado`;
+ return periodLabel(weekInfo(i));
+}
+function updatePeriodCaption(){
+ $('session-period').textContent=periodForDate(date);
+ $('current-period').textContent=periodForDate(today());
+}
 function renderReportControls(){
  $('program-start').value=programStart();
- document.querySelectorAll('[data-month]').forEach(b=>{const active=Number(b.dataset.month)===Math.floor(reportIndex/4);b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);});
- const base=Math.floor(reportIndex/4)*4;
- $('report-weeks').innerHTML=Array.from({length:4},(_,n)=>{const i=base+n,w=weekInfo(i),count=weekSessions(i).filter(s=>s.finished).length;return `<button data-week="${i}" class="week ${i===reportIndex?'active':''}" aria-pressed="${i===reportIndex}"><span>Semana ${n+1}</span><small>${w.start.slice(8)}/${w.start.slice(5,7)} — ${w.end.slice(8)}/${w.end.slice(5,7)}</small><i>${count} ${count===1?'sesión':'sesiones'}</i></button>`;}).join('');
+ const activeMonth=monthIndexFor(reportIndex);
+ document.querySelectorAll('[data-month]').forEach(b=>{const active=Number(b.dataset.month)===activeMonth;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);});
+ const base=activeMonth*PROGRAM_CALENDAR.weeksPerMonth;
+ const count=Math.min(PROGRAM_CALENDAR.weeksPerMonth,lastReportIndex-base+1);
+ $('report-weeks').innerHTML=Array.from({length:count},(_,n)=>{const i=base+n,w=weekInfo(i),finished=weekSessions(i).filter(s=>s.finished).length;return `<button data-week="${i}" class="week ${i===reportIndex?'active':''}" aria-pressed="${i===reportIndex}"><span>Semana ${w.week}</span><small>${w.start.slice(8)}/${w.start.slice(5,7)} — ${w.end.slice(8)}/${w.end.slice(5,7)}</small><i>${finished} ${finished===1?'sesión':'sesiones'}</i></button>`;}).join('');
  $('report-weeks').querySelectorAll('button').forEach(b=>b.onclick=()=>selectWeek(Number(b.dataset.week)));
  const w=weekInfo(reportIndex);$('report-range').textContent=`${pretty(w.start)} — ${pretty(w.end)}`;
 }
 function selectWeek(index){reportIndex=index;renderReportControls();$('report-output').innerHTML='<div class="empty">Genera el reporte de la semana seleccionada.</div>';}
-document.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>selectWeek(Number(b.dataset.month)*4));
-$('program-start').onchange=()=>{const value=$('program-start').value;if(!value||!Number.isFinite(dayNumber(value))){$('program-start').value=programStart();return;}window.Cloud.saveStart(value).then(ok=>{if(ok){state.programStart=value;Plan.refreshEmptySessions(state);persist();render();updatePeriodCaption();selectWeek(reportIndex);}else $('program-start').value=programStart();});};
+document.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>selectWeek(Number(b.dataset.month)*PROGRAM_CALENDAR.weeksPerMonth));
+$('program-start').onchange=()=>{const value=$('program-start').value;if(!value||!Number.isFinite(dayNumber(value))){$('program-start').value=programStart();return;}window.Cloud.saveStart(value).then(ok=>{if(ok){state.programStart=value;Plan.refreshEmptySessions(state);persist();render();selectWeek(reportIndex);}else $('program-start').value=programStart();});};
 function weekMaximum(sessions,id){const values=sessions.flatMap(s=>s.entries[id]||[]).filter(v=>v?.done&&v.kg!=='').map(v=>Number(v.kg));return values.length?Math.max(...values):null;}
 function reportRows(sessions){
  const rows=[];
@@ -41,14 +58,14 @@ function generateReport(){
  const comparisons=uniqueExercises.map(ex=>({ex,current:weekMaximum(list,ex.id),previous:weekMaximum(prev,ex.id)})).filter(x=>x.current!==null);
  const currentWeek=list.filter(s=>s.routineRevision===Plan.REVISION);
  const table=()=>list.flatMap(s=>{const selected=rows.filter(r=>r.sessionKey===sessionKey(s));return selected.length?[`<div class="report-session"><div class="report-session-title"><h4>Día ${s.day+1} · ${escapeHTML(routineFor(s).name)}</h4><span>${pretty(s.date)} · ${s.finished?'Completada':'En curso'}</span></div><div class="table-scroll"><table><thead><tr><th>Ejercicio</th><th>Serie / bloque</th><th>Repeticiones objetivo</th><th>Kg</th><th>Reps</th><th>RPE pautado</th><th>RPE real</th><th>Estado</th></tr></thead><tbody>${selected.map(r=>`<tr><td>${escapeHTML(r.name)}${r.body?'<small>Carga externa ± kg'+(r.bodyWeight?' · Peso corporal '+fmt(r.bodyWeight)+' kg':'')+'</small>':''}</td><td>${r.index} · ${escapeHTML(r.type)}</td><td>${escapeHTML(r.target)}</td><td>${r.kg===''?'—':fmt(r.kg)}</td><td>${r.reps===''?'—':fmt(r.reps)}</td><td>${escapeHTML(r.targetRpe||'—')}</td><td>${escapeHTML(r.actualRpe||'—')}</td><td>${r.done?'✓ Hecha':r.skipped?'Omitida por molestias':'Pendiente'}</td></tr>`).join('')}</tbody></table></div></div>`]:[];}).join('');
- $('report-output').innerHTML=`<div class="report-actions"><span class="mono">REPORTE GENERADO</span><div><button id="report-csv" class="quiet" ${rows.length?'':'disabled'}>Descargar CSV</button><button id="report-pdf" class="primary">Descargar PDF ↓</button><button id="share-pdf" class="quiet">Compartir PDF ↗</button></div></div><article class="report-paper" id="print-report"><div class="report-heading"><div><p class="eyebrow">STRENGTHLAB · REPORTE SEMANAL</p><h2>${escapeHTML(PROFILE.name)}</h2></div><div><strong>Mes ${w.month} / Semana ${w.week}</strong><p>${pretty(w.start)} — ${pretty(w.end)}</p></div></div><div class="report-summary"><div><b>${done}</b><span>Sesiones completas</span></div><div><b>${series}</b><span>Series completadas</span></div><div><b>${new Set(currentWeek.filter(s=>completedCount(s)>0).map(s=>s.day)).size} / ${ROUTINE.length}</b><span>Días de rutina registrados</span></div></div><div class="report-day-status">${ROUTINE.map((d,i)=>{const found=currentWeek.filter(s=>s.day===i);return `<span><b>Día ${i+1}</b> ${found.some(s=>s.finished)?'Completado':found.length?'En curso':'Sin registro'}</span>`;}).join('')}</div>${list.length?`${comparisons.length?`<h3>Cargas máximas</h3><p class="report-note">Solo series completadas. Comparación con la semana anterior del programa; en ejercicios con peso corporal se muestra la carga externa (asistencia en negativo).</p><div class="table-scroll"><table><thead><tr><th>Ejercicio</th><th>Esta semana</th><th>Anterior</th><th>Cambio</th></tr></thead><tbody>${comparisons.map(({ex,current,previous})=>`<tr><td>${escapeHTML(exerciseHistoryLabel(ex))}</td><td>${fmt(current)} kg</td><td>${previous===null?'—':fmt(previous)+' kg'}</td><td>${previous===null?'Sin comparación':(current-previous>0?'+':'')+fmt(current-previous)+' kg'}</td></tr>`).join('')}</tbody></table></div>`:''}<h3>Detalle por sesión</h3>${table()}`:'<div class="report-empty">Sin registros para esta semana.</div>'}<p class="report-note report-end">Generado el ${pretty(today())}. Los campos «—» no fueron registrados. Datos del registro de entrenamiento.</p></article>`;
+ $('report-output').innerHTML=`<div class="report-actions"><span class="mono">REPORTE GENERADO</span><div><button id="report-csv" class="quiet" ${rows.length?'':'disabled'}>Descargar CSV</button><button id="report-pdf" class="primary">Descargar PDF ↓</button><button id="share-pdf" class="quiet">Compartir PDF ↗</button></div></div><article class="report-paper" id="print-report"><div class="report-heading"><div><p class="eyebrow">STRENGTHLAB · REPORTE SEMANAL</p><h2>${escapeHTML(PROFILE.name)}</h2></div><div><strong>${periodLabel(w)}</strong><p>${pretty(w.start)} — ${pretty(w.end)}</p></div></div><div class="report-summary"><div><b>${done}</b><span>Sesiones completas</span></div><div><b>${series}</b><span>Series completadas</span></div><div><b>${new Set(currentWeek.filter(s=>completedCount(s)>0).map(s=>s.day)).size} / ${ROUTINE.length}</b><span>Días de rutina registrados</span></div></div><div class="report-day-status">${ROUTINE.map((d,i)=>{const found=currentWeek.filter(s=>s.day===i);return `<span><b>Día ${i+1}</b> ${found.some(s=>s.finished)?'Completado':found.length?'En curso':'Sin registro'}</span>`;}).join('')}</div>${list.length?`${comparisons.length?`<h3>Cargas máximas</h3><p class="report-note">Solo series completadas. Comparación con la semana anterior del programa; en ejercicios con peso corporal se muestra la carga externa (asistencia en negativo).</p><div class="table-scroll"><table><thead><tr><th>Ejercicio</th><th>Esta semana</th><th>Anterior</th><th>Cambio</th></tr></thead><tbody>${comparisons.map(({ex,current,previous})=>`<tr><td>${escapeHTML(exerciseHistoryLabel(ex))}</td><td>${fmt(current)} kg</td><td>${previous===null?'—':fmt(previous)+' kg'}</td><td>${previous===null?'Sin comparación':(current-previous>0?'+':'')+fmt(current-previous)+' kg'}</td></tr>`).join('')}</tbody></table></div>`:''}<h3>Detalle por sesión</h3>${table()}`:'<div class="report-empty">Sin registros para esta semana.</div>'}<p class="report-note report-end">Generado el ${pretty(today())}. Los campos «—» no fueron registrados. Datos del registro de entrenamiento.</p></article>`;
  const buildPDF=()=>{
   if(!window.jspdf){toast('No se pudo cargar el generador de PDF. Recarga la página.');return;}
   const pdf=new window.jspdf.jsPDF();
   const clean=s=>String(s).replace(/[–—]/g,'-').replace(/✓/g,'');
   pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(145,113,60);pdf.text('STRENGTHLAB',14,18);
   pdf.setTextColor(25);pdf.setFontSize(24);pdf.text(PROFILE.name,14,32);
-  pdf.setFont('helvetica','normal');pdf.setFontSize(11);pdf.text(`Mes ${w.month} / Semana ${w.week}`,14,42);
+  pdf.setFont('helvetica','normal');pdf.setFontSize(11);pdf.text(periodLabel(w),14,42);
   pdf.setTextColor(90);pdf.setFontSize(9);pdf.text(clean(`${pretty(w.start)} — ${pretty(w.end)}`),14,49);
   pdf.text(`${done} sesiones completas  /  ${series} series completadas`,14,59);
   let y=69;
