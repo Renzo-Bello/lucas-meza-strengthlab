@@ -216,7 +216,8 @@ function drawChart(){
 }
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 const weekLinks=$('home-week');
-weekLinks.innerHTML=TRAINING_DAYS.map((d,i)=>`<button type="button" class="day" data-open-day="${i}"><small>DÍA ${i+1}</small><strong>${escapeHTML(d.name)}</strong></button>`).join('');
+const todayIndex=new Date().getDay()-1;
+weekLinks.innerHTML=TRAINING_DAYS.map((d,i)=>`<button type="button" class="day${i===todayIndex?' today':''}" data-open-day="${i}"${i===todayIndex?' aria-label="Hoy: '+escapeHTML(d.name)+'"':''}><small>DÍA ${i+1}${i===todayIndex?' · HOY':''}</small><strong>${escapeHTML(d.name)}</strong></button>`).join('');
 weekLinks.addEventListener('click',event=>{
  const button=event.target.closest('[data-open-day]');
  if(!button)return;

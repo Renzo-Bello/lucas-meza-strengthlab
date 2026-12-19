@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0D0D0D"><meta name="description" content="Programa de entrenamiento de Lucas Meza. Registro de cargas y peso corporal."><meta name="robots" content="noindex"><title>Lucas Meza · StrengthLab</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css?v=lucas-rpe-1"><script src="exercise-media.js?v=lucas-m2-s4" defer></script><script src="program-config.js?v=lucas-rpe-1" defer></script><script src="published-program.js?v=lucas-m2-s4" defer></script><script src="routine.js?v=lucas-m2-s4" defer></script><script src="exercise-swaps.js?v=lucas-w1" defer></script><script src="technique.js?v=lucas-w1" defer></script><script src="vendor/jspdf.umd.min.js?v=lucas-w1" defer></script><script src="vendor/jspdf.plugin.autotable.min.js?v=lucas-w1" defer></script><link rel="stylesheet" href="cloud.css?v=lucas-w1"><script src="plan.js?v=lucas-rpe-1" defer></script><script src="progress.js?v=lucas-w1" defer></script><script src="local.js?v=lucas-m2-s4" defer></script><script src="muscles.js?v=lucas-w1" defer></script><script src="app.js?v=lucas-rpe-1" defer></script><script src="reports.js?v=lucas-m2-s4" defer></script><script src="editor.js?v=lucas-rpe-1" defer></script><script src="onboarding.js?v=lucas-rpe-1" defer></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0D0D0D"><meta name="description" content="Programa de entrenamiento de Lucas Meza. Registro de cargas y peso corporal."><meta name="robots" content="noindex"><title>Lucas Meza · StrengthLab</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="StrengthLab"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css?v=lucas-recordatorios-1"><script src="exercise-media.js?v=lucas-m2-s4" defer></script><script src="program-config.js?v=lucas-rpe-1" defer></script><script src="published-program.js?v=lucas-m2-s4" defer></script><script src="routine.js?v=lucas-m2-s4" defer></script><script src="exercise-swaps.js?v=lucas-w1" defer></script><script src="technique.js?v=lucas-w1" defer></script><script src="vendor/jspdf.umd.min.js?v=lucas-w1" defer></script><script src="vendor/jspdf.plugin.autotable.min.js?v=lucas-w1" defer></script><link rel="stylesheet" href="cloud.css?v=lucas-w1"><script src="plan.js?v=lucas-rpe-1" defer></script><script src="progress.js?v=lucas-w1" defer></script><script src="local.js?v=lucas-m2-s4" defer></script><script src="muscles.js?v=lucas-w1" defer></script><script src="app.js?v=lucas-recordatorios-1" defer></script><script src="reports.js?v=lucas-m2-s4" defer></script><script src="editor.js?v=lucas-rpe-1" defer></script><script src="onboarding.js?v=lucas-rpe-1" defer></script><script src="reminders-config.js?v=lucas-recordatorios-1" defer></script><script src="reminders.js?v=lucas-recordatorios-1" defer></script><script src="pwa.js?v=lucas-recordatorios-1" defer></script></head>
 <body><header><a class="brand" href="#inicio" aria-label="StrengthLab Inicio">STRENGTH<span>LAB</span></a><div class="athlete"><span class="avatar">LM</span><span>Lucas Meza</span></div></header>
 <main id="workspace"><div class="account-bar"><span id="account-role">Registros guardados en este navegador</span><div><a class="quiet coach-panel-link" href="coach.html">Panel del entrenador</a><button id="show-guide" class="quiet">Guía rápida</button></div></div><div id="sync-alert" role="status" hidden></div><section class="intro"><div><h1>Lucas Meza</h1><p class="plan-meta">INTRODUCCIÓN A LA FUERZA · <span id="current-period">Mes 2 · Semana 4 de 14</span> · 5 SESIONES</p></div></section>
 <nav id="main-nav" aria-label="Secciones">
@@ -16,6 +16,41 @@
     </div>
   </div>
   <div id="home-week" class="days" aria-label="Entrenar un día de la semana"></div>
+  <section id="recordatorios" class="reminders" aria-labelledby="reminders-title">
+    <div class="reminders-head">
+      <p class="eyebrow">RECORDATORIOS</p>
+      <h2 id="reminders-title">Avisos en tu teléfono</h2>
+      <p class="muted">Agrégalos una sola vez a tu calendario. El teléfono te avisará aunque la app esté cerrada.</p>
+    </div>
+    <div class="home-resources">
+      <article id="training-reminder" class="home-resource reminder-card">
+        <p class="eyebrow">ENTRENAMIENTO · LUNES A VIERNES</p>
+        <h3 id="training-today">Tu sesión del día</h3>
+        <p id="training-detail" class="muted">Te avisa cada día de entrenamiento con la sesión que toca.</p>
+        <div class="home-actions">
+          <a id="training-calendar" class="primary" href="recordatorios/entrenamiento.ics">Añadir al calendario</a>
+        </div>
+      </article>
+      <article id="meeting-reminder" class="home-resource reminder-card">
+        <p class="eyebrow">FEEDBACK CON RENZO · CADA 14 DÍAS</p>
+        <h3 id="meeting-next">Próxima reunión por Meet</h3>
+        <p id="meeting-detail" class="muted">Te avisa el día antes y el mismo día de la reunión.</p>
+        <div class="home-actions">
+          <a id="meeting-calendar" class="primary" href="recordatorios/feedback-meet.ics">Añadir al calendario</a>
+          <a id="meeting-link" class="resource-repo" href="#recordatorios" target="_blank" rel="noopener noreferrer" hidden>Unirse a Meet ↗</a>
+        </div>
+      </article>
+    </div>
+    <article id="install-card" class="install-card" aria-labelledby="install-title" hidden>
+      <p class="eyebrow" id="install-eyebrow">INSTALA LA APP</p>
+      <h3 id="install-title">Ten StrengthLab en tu pantalla de inicio</h3>
+      <ol id="install-steps" class="install-steps"></ol>
+      <div class="home-actions">
+        <button id="install-app" class="primary" type="button" hidden>Instalar app</button>
+        <button id="install-progress" class="quiet" type="button" hidden>Ir a mi copia en Progreso</button>
+      </div>
+    </article>
+  </section>
   <div class="home-resources">
     <article class="home-resource">
       <h3>Nutrición</h3>

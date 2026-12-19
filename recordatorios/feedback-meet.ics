@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//StrengthLab//Lucas Meza//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:StrengthLab · Feedback
+BEGIN:VEVENT
+UID:feedback-meet@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+RRULE:FREQ=WEEKLY;INTERVAL=2
+SUMMARY:Feedback con Renzo por Google Meet
+DESCRIPTION:Reunión de feedback cada 14 días por Google Meet.\nRenzo te e
+ nviará la hora y el enlace de Meet.\nLleva tu reporte semanal de Strength
+ Lab para revisarlo juntos: https://renzo-bello.github.io/lucas-meza-streng
+ thlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana tienes feedback con Renzo por Meet
+TRIGGER:-PT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy tienes feedback con Renzo por Meet
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

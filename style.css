@@ -224,3 +224,31 @@ header{padding-top:24px;padding-bottom:24px}.intro{padding:34px 0 26px}.intro h1
 }
 #home-week { margin: 18px 0 24px; }
 #home-week .day, #days .day { text-align: left; white-space: normal; }
+
+/* Lucas: recordatorios e instalación */
+#home-week .day.today { border-color: #766444; }
+#home-week .day.today small { color: var(--gold); }
+.reminders { margin: 8px 0 32px; }
+.reminders-head { margin-bottom: 16px; }
+.reminders-head h2 { font-size: 24px; }
+.reminders-head p { max-width: 64ch; margin: 8px 0 0; }
+.reminders .home-resources { margin-bottom: 16px; }
+.reminder-card .eyebrow { margin: 0 0 10px; }
+.reminder-card.soon { border-color: var(--gold); background: #1c1912; }
+.install-card {
+  padding: 24px;
+  border: 1px solid #71603e;
+  border-left: 3px solid var(--gold);
+  border-radius: 12px;
+  background: #15130f;
+}
+.install-card .eyebrow { margin: 0 0 10px; }
+.install-steps { margin: 14px 0 18px; padding-left: 22px; color: #d1cabe; font-size: 13px; line-height: 1.7; }
+.install-steps li { margin: 8px 0; padding-left: 4px; }
+.install-steps strong { color: #e0c58f; }
+.install-steps svg { width: 17px; height: 17px; vertical-align: -3px; color: var(--gold); }
+.install-card .home-actions:not(:has(:not([hidden]))) { display: none; }
+@media (max-width: 620px) {
+  .reminders-head h2 { font-size: 21px; }
+  .install-card { padding: 18px; }
+}

@@ -14,6 +14,17 @@ Abre `index.html` o ejecuta `python3 -m http.server 8000` en la raíz. GitHub Pa
 
 El panel `coach.html` edita la pauta y publica `published-program.js` en el repositorio de Lucas con el permiso de GitHub del entrenador. Las sesiones ya registradas conservan una copia de su pauta.
 
+## Recordatorios e instalación
+
+Inicio muestra la sesión de hoy, la próxima reunión de feedback y dos botones «Añadir al calendario». Lucas agrega los recordatorios una sola vez y el calendario del iPhone le avisa aunque la app esté cerrada:
+
+- `recordatorios/entrenamiento.ics`: de lunes a viernes, a las 07:00 y a las 15:00, con la sesión del día.
+- `recordatorios/feedback-meet.ics`: feedback por Google Meet cada 14 días desde el sábado 2 de enero de 2027. Sin hora fija es un evento de todo el día, con aviso el día antes y ese mismo día a las 09:00. Con hora, avisa el día antes y 30 minutos antes.
+
+Para cambiar las horas de entrenamiento o la fecha, la hora o el enlace de Meet, edita `reminders-config.js` y ejecuta `python3 tools/generar-recordatorios.py`. El script también toma los nombres de las sesiones de `published-program.js`. Los calendarios ya importados no se actualizan solos: Lucas debe borrar la serie anterior en su calendario y volver a tocar «Añadir al calendario».
+
+La app se instala desde Safari con Compartir → «Añadir a pantalla de inicio»; la tarjeta «Instala la app» de Inicio explica los pasos. En iPhone, la app instalada guarda sus datos aparte de Safari: Lucas descarga una copia en Progreso antes de instalarla y la importa en la app instalada. `sw.js` guarda la app para abrirla sin conexión y pide siempre primero la versión de la red, así la pauta publicada llega igual que antes.
+
 ## Criterios de transcripción
 
 Las series, repeticiones, RPE, tempos y notas proceden de RUTINA. La pauta toma el esfuerzo de la columna RPE. Cada serie permite registrar el RPE real. El jueves se tomó el movimiento de la fila 49. Los videos se asociaron por movimiento en la biblioteca para evitar cruces de enlaces entre ejercicios.

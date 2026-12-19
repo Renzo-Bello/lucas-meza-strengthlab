@@ -1,0 +1,187 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//StrengthLab//Lucas Meza//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:StrengthLab · Entrenamiento
+BEGIN:VEVENT
+UID:entrenamiento-dia1-0700@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261221T070000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Hoy entrenas: Jalón
+DESCRIPTION:Día 1 · Espalda y bíceps. Remo con apoyo para limitar fatiga
+  lumbar.\nAbre StrengthLab para ver la pauta y registrar tus series: https
+ ://renzo-bello.github.io/lucas-meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy entrenas: Jalón
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entrenamiento-dia1-1500@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261221T150000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:¿Ya entrenaste? Hoy toca Jalón
+DESCRIPTION:Si aún no entrenas\, hoy toca el día 1. Al terminar\, registr
+ a tus series y toca Finalizar sesión: https://renzo-bello.github.io/lucas
+ -meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya entrenaste? Hoy toca Jalón
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entrenamiento-dia2-0700@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261222T070000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Hoy entrenas: Empuje · banca
+DESCRIPTION:Día 2 · Banca principal y fondos de volumen\, sin llegar al f
+ allo.\nAbre StrengthLab para ver la pauta y registrar tus series: https://
+ renzo-bello.github.io/lucas-meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy entrenas: Empuje · banca
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entrenamiento-dia2-1500@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261222T150000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:¿Ya entrenaste? Hoy toca Empuje · banca
+DESCRIPTION:Si aún no entrenas\, hoy toca el día 2. Al terminar\, registr
+ a tus series y toca Finalizar sesión: https://renzo-bello.github.io/lucas
+ -meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya entrenaste? Hoy toca Empuje · banca
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entrenamiento-dia3-0700@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261223T070000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Hoy entrenas: Pierna · sentadilla
+DESCRIPTION:Día 3 · Sentadilla principal y trabajo de pierna completa.\nA
+ bre StrengthLab para ver la pauta y registrar tus series: https://renzo-be
+ llo.github.io/lucas-meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy entrenas: Pierna · sentadilla
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entrenamiento-dia3-1500@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261223T150000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:¿Ya entrenaste? Hoy toca Pierna · sentadilla
+DESCRIPTION:Si aún no entrenas\, hoy toca el día 3. Al terminar\, registr
+ a tus series y toca Finalizar sesión: https://renzo-bello.github.io/lucas
+ -meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya entrenaste? Hoy toca Pierna · sentadilla
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entrenamiento-dia4-0700@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261224T070000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Hoy entrenas: Empuje · fondos
+DESCRIPTION:Día 4 · Fondos principales\, fondos con pausa a 90° y press 
+ inclinado con mancuernas.\nAbre StrengthLab para ver la pauta y registrar 
+ tus series: https://renzo-bello.github.io/lucas-meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy entrenas: Empuje · fondos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entrenamiento-dia4-1500@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261224T150000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:¿Ya entrenaste? Hoy toca Empuje · fondos
+DESCRIPTION:Si aún no entrenas\, hoy toca el día 4. Al terminar\, registr
+ a tus series y toca Finalizar sesión: https://renzo-bello.github.io/lucas
+ -meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya entrenaste? Hoy toca Empuje · fondos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entrenamiento-dia5-0700@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261225T070000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Hoy entrenas: Jalón
+DESCRIPTION:Día 5 · Espalda y bíceps. Trabajo controlado tras el empuje 
+ del jueves.\nAbre StrengthLab para ver la pauta y registrar tus series: ht
+ tps://renzo-bello.github.io/lucas-meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoy entrenas: Jalón
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:entrenamiento-dia5-1500@lucas-meza-strengthlab.renzo-bello.github.io
+DTSTAMP:20261219T164902Z
+DTSTART:20261225T150000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:¿Ya entrenaste? Hoy toca Jalón
+DESCRIPTION:Si aún no entrenas\, hoy toca el día 5. Al terminar\, registr
+ a tus series y toca Finalizar sesión: https://renzo-bello.github.io/lucas
+ -meza-strengthlab/
+URL:https://renzo-bello.github.io/lucas-meza-strengthlab/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:¿Ya entrenaste? Hoy toca Jalón
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
