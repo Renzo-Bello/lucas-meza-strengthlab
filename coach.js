@@ -320,19 +320,20 @@ function historyData(raw) {
     const fallback=Plan.routineForRevision(session.routineRevision)[session.day]||TRAINING_DAYS[session.day];
     const name=typeof session.plan?.name==='string'?session.plan.name:fallback.name;
     const exercises=Array.isArray(session.plan?.exercises)?session.plan.exercises:fallback.exercises;
+    const swaps=sessionSwaps(session,{exercises:exercises.filter(ex=>ex&&typeof ex.name==='string')});
     const names=new Map(exercises.filter(ex=>ex&&typeof ex.name==='string').map(ex=>[ex.id,ex.name]));
     const rows=[];
     for(const [id,series] of Object.entries(session.entries)){
       if(!Array.isArray(series))continue;
       series.forEach((entry,index)=>{
         if(!entry||typeof entry!=='object'||!(Number.isFinite(entry.kg)||Number.isFinite(entry.reps)||entry.done))return;
-        rows.push({name:names.get(id)||EXERCISE_CATALOG.get(id)?.name||id,index:index+1,
+        rows.push({name:names.get(id)||swapExercise(id)?.name||id,index:index+1,
           kg:Number.isFinite(entry.kg)?entry.kg:null,reps:Number.isFinite(entry.reps)?entry.reps:null,
           rpe:ProgramConfig.RPE_VALUES.includes(entry.rpe)?ProgramConfig.rpe(entry.rpe):'—',done:entry.done===true});
       });
     }
     if(rows.length||session.finished){
-      sessions.push({date:session.date,name,rows,finished:session.finished===true});
+      sessions.push({date:session.date,name,rows,swaps,finished:session.finished===true});
     }
   }
   sessions.sort((a,b)=>b.date.localeCompare(a.date));
@@ -362,6 +363,7 @@ function renderHistory(data){
   <div class="trainer-card"><h3>Peso corporal</h3>${weightChart(data.weights)}</div>
   <div class="trainer-card"><h3>Sesiones y cargas</h3>
     ${data.sessions.map(s=>`<details class="trainer-session"><summary><strong>${safeText(s.name)}</strong> · ${fullDate(s.date)} · ${s.finished?'Finalizada':'En curso'}</summary>
+      ${s.swaps.map(swap=>`<p class="trainer-swap"><strong>${safeText(swap.name)}</strong> en lugar de ${safeText(swap.original)}${swap.reason?' · '+safeText(swap.reason):''}</p>`).join('')}
       <ul class="trainer-history-list">${s.rows.map(row=>`<li><strong>${safeText(row.name)}</strong> · serie ${row.index} · ${row.kg===null?'—':numberLabel(row.kg)+' kg'} · ${row.reps===null?'—':numberLabel(row.reps)+' reps'} · RPE ${row.rpe}</li>`).join('')}</ul>
     </details>`).join('')||'<p class="muted">El respaldo no incluye entrenamientos registrados.</p>'}
   </div>`;

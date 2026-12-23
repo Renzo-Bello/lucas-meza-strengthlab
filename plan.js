@@ -97,7 +97,7 @@ const Plan = (() => {
         session.plan = forDay(session.day);
         session.entries = {};
         try { validateExerciseSwaps(session, session.plan); }
-        catch { delete session.exerciseSwaps; }
+        catch { delete session.exerciseSwaps; delete session.swapReasons; }
       }
     }
   }

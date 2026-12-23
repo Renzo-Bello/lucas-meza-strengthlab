@@ -166,6 +166,17 @@ header{padding-top:24px;padding-bottom:24px}.intro{padding:34px 0 26px}.intro h1
 .swap-note {
   color: var(--muted);
 }
+.exercise-swap p { margin: 6px 0; color: #d1cabe; }
+.swap-reasons { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 8px; }
+.swap-reasons [aria-pressed="true"] { background: #2a2318; border-color: var(--gold); color: var(--text); }
+.swap-choices .swap-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.swap-option { text-align: left; }
+.swap-option strong { display: block; font-size: 13px; }
+.swap-option small { margin-top: 3px; font-size: 11px; letter-spacing: 0; }
+.swap-option:first-child { background: #211d16; border-color: var(--gold); }
+.swap-back { margin: 4px 0 8px; }
+.exercise-swap .swap-care { padding: 10px 12px; border-left: 2px solid var(--gold); background: #211e18; }
+.swap-care a { color: var(--gold); }
 
 .effort-help {
   display: flex;

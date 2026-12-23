@@ -1,5 +1,11 @@
 'use strict';
 const MUSCLES = {
+  "pullover-polea": [
+    [
+      "back"
+    ],
+    "Dorsal ancho"
+  ],
   "dominada-cluster": [
     [
       "back",
@@ -201,7 +207,7 @@ const MUSCLES = {
   ]
 };
 function muscleCard(id){
- const [active,names]=MUSCLES[id]||[[],'Consulta la pauta'];
+ const [active,names]=MUSCLES[id]||MUSCLES[SWAP_EXERCISES[id]?.muscles]||[[],'Consulta la pauta'];
  const path=(group,d)=>`<path class="${active.includes(group)?'muscle-active':'muscle-shape'}" d="${d}"/>`;
  const body='<circle cx="50" cy="17" r="11" fill="#383833" stroke="#777363"/><path d="M43 29L57 29L62 36L73 40L81 68L84 92L76 94L69 70L65 61L63 87L68 102L65 140L62 170L52 170L51 139L50 117L49 139L48 170L38 170L35 140L32 102L37 87L35 61L31 70L24 94L16 92L19 68L27 40L38 36Z" fill="#232420" stroke="#777363" stroke-width="1.2"/>';
  const front=path('chest','M37 43Q43 39 49 43L49 60L38 58Z M51 43Q57 39 63 43L62 58L51 60Z')+path('shoulders','M29 42L36 40L35 56L25 59Z M64 40L71 42L75 59L65 56Z')+path('biceps','M25 61L33 59L29 78L22 77Z M67 59L75 61L78 77L71 78Z')+path('abs','M42 62L49 61L49 89L44 85Z M51 61L58 62L56 85L51 89Z')+path('quads','M36 101L44 103L46 133L37 134Z M56 103L64 101L63 134L54 133Z')+path('adductors','M45 101L50 105L48 126L44 115Z M50 105L55 101L56 115L52 126Z');

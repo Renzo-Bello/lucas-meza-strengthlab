@@ -49,30 +49,47 @@ function targetRpe(ex,index){
  return `<button type="button" data-rpe-guide class="rpe-target" aria-haspopup="dialog" aria-label="${label}. Ver escala RPE">${value} <span aria-hidden="true">ⓘ</span></button>`;
 }
 
-function availableExerciseSwaps(plan, original, active){
+function availableExerciseSwaps(plan, original, active, reason){
  const otherIds=new Set(plan.exercises.filter(ex=>ex.id!==active.id).map(ex=>ex.id));
- return [original.id,...allowedExerciseSwaps(original.id)]
-  .filter(id=>id!==active.id&&!otherIds.has(id))
-  .map(id=>id===original.id?original:EXERCISE_CATALOG.get(id));
+ return suggestedSwaps(original.id,active.id,reason).filter(id=>!otherIds.has(id)).map(swapExercise);
+}
+
+function swapSummary(name,reason){
+ return `En lugar de ${escapeHTML(name)}${reason?' · '+escapeHTML(reason):''}`;
 }
 
 function renderExerciseSwaps(session,plan,original,active){
  if(session.routineRevision!==Plan.REVISION)return '';
- const choices=availableExerciseSwaps(plan,original,active);
  const changed=original.id!==active.id;
- const note=changed?`<p class="swap-note">En lugar de ${escapeHTML(original.name)}</p>`:'';
- if(!choices.length)return note;
+ const note=changed?`<p class="swap-note">${swapSummary(original.name,swapReasonLabel(session.swapReasons?.[original.id]))}</p>`:'';
+ if(!changed&&!availableExerciseSwaps(plan,original,active).length)return '';
  if(Plan.hasExerciseRecord(session.entries[active.id])){
-  return note+'<p class="swap-note muted">Intercambio disponible antes de registrar series.</p>';
+  return note+'<p class="swap-note muted">Puedes cambiar el ejercicio antes de registrar series.</p>';
  }
- const buttons=choices.map(choice=>{
-  const label=choice.id===original.id?'Volver a '+original.name:choice.name;
-  return `<button class="quiet" type="button" data-swap-from="${original.id}" data-swap-to="${choice.id}">${escapeHTML(label)}</button>`;
- }).join('');
- return `${note}<details class="exercise-swap"><summary>Intercambiar ejercicio</summary><div class="swap-options">${buttons}</div></details>`;
+ const isMain=['Principal','Top set','Serie Bilbo','Back off'].includes(original.blocks[0]?.type);
+ const reasons=Object.entries(SWAP_REASONS).map(([id,label])=>`<button class="quiet" type="button" data-swap-reason="${id}" aria-pressed="false">${label}</button>`).join('');
+ const back=changed?`<button class="quiet swap-back" type="button" data-swap-to="${original.id}">Volver a ${escapeHTML(original.name)}</button>`:'';
+ return `${note}<details class="exercise-swap" data-swap-from="${original.id}"><summary>${changed?'Cambiar de nuevo':'Cambiar ejercicio'}</summary>
+  ${isMain?'<p>Es un ejercicio principal de tu bloque. Si puedes esperar, mantenlo.</p>':''}
+  <p id="swap-why-${original.id}">¿Por qué lo cambias?</p>
+  <div class="swap-reasons" role="group" aria-labelledby="swap-why-${original.id}">${reasons}</div>
+  <div class="swap-choices" aria-live="polite"></div>${back}</details>`;
 }
 
-function changeExercise(originalId,replacementId){
+function showSwapChoices(button){
+ const panel=button.closest('[data-swap-from]'),reason=button.dataset.swapReason;
+ const current=session(),base=baseRoutineFor(current),plan=routineFor(current);
+ const index=base.exercises.findIndex(ex=>ex.id===panel.dataset.swapFrom);
+ if(index<0)return;
+ panel.querySelectorAll('[data-swap-reason]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ const choices=availableExerciseSwaps(plan,base.exercises[index],plan.exercises[index],reason);
+ const care=reason==='molestia'?'<p class="swap-care">Si hay dolor, no sigas con el ejercicio y <a href="https://wa.me/56957528873" target="_blank" rel="noopener noreferrer">escríbele a Renzo</a>. Si solo es una molestia, prueba con poca carga.</p>':'';
+ panel.querySelector('.swap-choices').innerHTML=care+(choices.length
+  ?`${care?'':'<p>Mantén las series, repeticiones y RPE. Ajusta la carga.</p>'}<div class="swap-options">${choices.map((choice,i)=>`<button class="quiet swap-option" type="button" data-swap-to="${choice.id}"><strong>${escapeHTML(choice.name)}</strong><small>${i===0?'Sugerido · ':''}${escapeHTML(choice.gear)}</small></button>`).join('')}</div>`
+  :'<p>Las alternativas ya están en tu sesión de hoy. Escríbele a Renzo.</p>');
+}
+
+function changeExercise(originalId,replacementId,reason){
  const current=session(),base=baseRoutineFor(current),plan=routineFor(current);
  const index=base.exercises.findIndex(ex=>ex.id===originalId);
  if(current.routineRevision!==Plan.REVISION||index<0)return;
@@ -81,18 +98,24 @@ function changeExercise(originalId,replacementId){
   toast('Este ejercicio ya tiene series registradas.');
   return;
  }
- if(!availableExerciseSwaps(plan,original,active).some(ex=>ex.id===replacementId))return;
+ const restoring=replacementId===originalId;
+ if(!restoring&&(!swapReasonLabel(reason)||!availableExerciseSwaps(plan,original,active,reason).some(ex=>ex.id===replacementId)))return;
 
- const exerciseSwaps={...current.exerciseSwaps};
- if(replacementId===originalId)delete exerciseSwaps[originalId];
- else exerciseSwaps[originalId]=replacementId;
+ const exerciseSwaps={...current.exerciseSwaps},swapReasons={...current.swapReasons};
+ if(restoring){
+  delete exerciseSwaps[originalId];
+  delete swapReasons[originalId];
+ }else{
+  exerciseSwaps[originalId]=replacementId;
+  swapReasons[originalId]=reason;
+ }
 
  const entries={...current.entries};
  delete entries[active.id];
- const nextSession={...current,exerciseSwaps,entries};
+ const nextSession={...current,exerciseSwaps,swapReasons,entries};
  const next={...state,sessions:{...state.sessions,[sessionKey(current)]:nextSession}};
  if(!window.Cloud.save(next)){
-  toast('No se pudo guardar el intercambio.');
+  toast('No se pudo guardar el cambio.');
   return;
  }
 
@@ -100,7 +123,7 @@ function changeExercise(originalId,replacementId){
  render();
  const changed=$('exercises').querySelector(`[data-photo="${replacementId}"]`);
  changed?.focus({preventScroll:true});
- toast('Ejercicio actualizado para esta sesión.');
+ toast(restoring?'Volviste al ejercicio de la pauta.':'Ejercicio cambiado para esta sesión.');
 }
 
 function render(){
@@ -118,9 +141,6 @@ function render(){
   const note=[ex.note,ex.body?'Carga externa: 0 kg con peso corporal, positiva con lastre y negativa con asistencia. Registra tu peso del día en Progreso → Peso corporal.':''].filter(Boolean).join(' ');
   return `<article class="exercise"><button type="button" class="ex-head exercise-details" data-photo="${ex.id}" aria-label="Ver indicaciones de ${escapeHTML(ex.name)}"><span class="photo-btn">${image?`<img src="${escapeHTML(image)}" alt="${escapeHTML(ex.name)}" loading="lazy" width="88" height="88">`:`<span class="exercise-number-art">${String(index+1).padStart(2,'0')}</span>`}</span><span class="ex-meta"><span class="ex-number">EJERCICIO ${String(index+1).padStart(2,'0')}</span><h3>${escapeHTML(ex.name)}</h3><p>${setsFor(ex).length} series · ${ex.blocks.map(b=>b.sets+' × '+escapeHTML(b.reps)).join(' / ')}</p>${ex.tempo?`<p class="exercise-tempo">Tempo ${escapeHTML(ex.tempo)}</p>`:''}<span class="exercise-rest">Descanso: ${exerciseRest(ex)} · Ver técnica ↗</span></span></button>${muscleCard(ex.id)}${note?`<p class="note">${escapeHTML(note)}</p>`:''}${video?`<a class="exercise-video quiet" href="${escapeHTML(video)}" target="_blank" rel="noopener noreferrer">${videoLabel(video)}</a>`:''}${exchange}<div class="sets-scroll"><div class="sets"><div class="set-row labels"><span>#</span><span>BLOQUE</span><span>REPETICIONES OBJETIVO</span><span>${ex.body?'CARGA ± KG':'KG'}</span><span>REPS</span><span>RPE PAUTADO</span><span>RPE REAL</span><span>LISTO</span></div>${setsFor(ex).map((set,i)=>{const v=entry(ex,i);return `<div class="set-row ${v.done?'completed':''}" data-row="${ex.id}-${i}"><span class="set-no">${i+1}</span><span class="badge ${set.type==='Top set'||set.type==='Serie Bilbo'?'top':''}">${escapeHTML(set.type)}</span><span class="target"><span class="target-reps">${escapeHTML(set.reps)}</span>${tempo}</span><label class="set-field kg-field"><span>${ex.body?'CARGA ± KG':'KG'}</span><input type="number" min="${ex.body ? -2000 : 0}" max="2000" step="any" inputmode="decimal" value="${v.kg}" placeholder="—" data-ex="${ex.id}" data-set="${i}" data-field="kg" aria-label="${escapeHTML(ex.name)}, serie ${i+1}, kilos"></label><label class="set-field reps-field"><span>REPS</span><input type="number" min="0" max="1000" step="1" inputmode="numeric" value="${v.reps}" placeholder="—" data-ex="${ex.id}" data-set="${i}" data-field="reps" aria-label="${escapeHTML(ex.name)}, serie ${i+1}, repeticiones realizadas"></label>${targetRpe(ex,i)}<label class="set-field rpe-field"><span>RPE REAL</span><select class="rpe-real" data-ex="${ex.id}" data-set="${i}" aria-label="${escapeHTML(ex.name)}, serie ${i+1}, RPE real">${rpeOptions(v.rpe)}</select></label><button class="done" data-ex="${ex.id}" data-set="${i}" aria-label="Completar ${escapeHTML(ex.name)}, serie ${i+1}" aria-pressed="${v.done}">${v.done?'✓':'○'}</button></div>`;}).join('')}<p class="previous">${previous?`ÚLTIMA SESIÓN · ${pretty(previous.date)} · máxima ${fmt(prev)} kg${ex.body?' de carga externa':''}`:'SIN REGISTRO ANTERIOR'}</p></div></div></article>`;
  }).join('');
- $('exercises').querySelectorAll('[data-swap-to]').forEach(button=>{
-  button.onclick=()=>changeExercise(button.dataset.swapFrom,button.dataset.swapTo);
- });
  $('exercises').querySelectorAll('input').forEach(input=>input.oninput=()=>{
   const ex=dayPlan().exercises.find(e=>e.id===input.dataset.ex), i=Number(input.dataset.set), val=input.value;
   if(!input.validity.valid){input.setAttribute('aria-invalid','true');return;}input.removeAttribute('aria-invalid');
@@ -175,6 +195,13 @@ const rpeGuide=$('rpe-guide');
 $('open-rpe-guide').onclick=()=>rpeGuide.showModal();
 $('exercises').addEventListener('click',event=>{
  if(event.target.closest('[data-rpe-guide]'))rpeGuide.showModal();
+ const reasonButton=event.target.closest('[data-swap-reason]');
+ if(reasonButton)showSwapChoices(reasonButton);
+ const swapButton=event.target.closest('[data-swap-to]');
+ if(swapButton){
+  const panel=swapButton.closest('[data-swap-from]');
+  changeExercise(panel.dataset.swapFrom,swapButton.dataset.swapTo,panel.querySelector('[data-swap-reason][aria-pressed="true"]')?.dataset.swapReason);
+ }
 });
 rpeGuide.onclick=event=>{if(event.target===rpeGuide)rpeGuide.close();};
 $('close-photo').onclick=()=>$('photo').close();$('photo').onclick=e=>{if(e.target===$('photo'))$('photo').close();};
@@ -196,7 +223,7 @@ function fillExerciseSelect(){
 }
 fillExerciseSelect();
 $('exercise-select').onchange=drawChart;
-function renderGymProgress(){fillExerciseSelect();const list=recordedSessions(),done=list.filter(s=>s.finished).length,sets=list.reduce((n,s)=>n+completedCount(s),0);$('stats').innerHTML=[['Sesiones completas',done],['Series registradas',sets],['Días entrenados',new Set(list.filter(s=>completedCount(s)>0).map(s=>s.date)).size]].map(([label,n])=>`<div class="stat"><strong>${n}</strong><span>${label}</span></div>`).join('');drawChart();$('history').innerHTML=list.length?list.slice().reverse().map(s=>`<div class="history-row"><div><b>Día ${s.day+1} · ${escapeHTML(routineFor(s).name)}</b><small>${pretty(s.date)} · ${completedCount(s)} / ${routineFor(s).exercises.reduce((n,e)=>n+setsFor(e).length,0)} series · ${s.finished?'Completada':'En curso'}</small></div><button class="quiet" data-session="${sessionKey(s)}">Ver registro ↗</button></div>`).join(''):'<div class="empty">Sin sesiones registradas.</div>';$('history').querySelectorAll('button').forEach(b=>b.onclick=()=>{window.openTrainingSession(b.dataset.session);});}
+function renderGymProgress(){fillExerciseSelect();const list=recordedSessions(),done=list.filter(s=>s.finished).length,sets=list.reduce((n,s)=>n+completedCount(s),0);$('stats').innerHTML=[['Sesiones completas',done],['Series registradas',sets],['Días entrenados',new Set(list.filter(s=>completedCount(s)>0).map(s=>s.date)).size]].map(([label,n])=>`<div class="stat"><strong>${n}</strong><span>${label}</span></div>`).join('');drawChart();$('history').innerHTML=list.length?list.slice().reverse().map(s=>`<div class="history-row"><div><b>Día ${s.day+1} · ${escapeHTML(routineFor(s).name)}</b><small>${pretty(s.date)} · ${completedCount(s)} / ${routineFor(s).exercises.reduce((n,e)=>n+setsFor(e).length,0)} series · ${s.finished?'Completada':'En curso'}</small>${sessionSwaps(s,baseRoutineFor(s)).map(swap=>`<small>${escapeHTML(swap.name)}: ${swapSummary(swap.original,swap.reason).replace(/^E/,'e')}</small>`).join('')}</div><button class="quiet" data-session="${sessionKey(s)}">Ver registro ↗</button></div>`).join(''):'<div class="empty">Sin sesiones registradas.</div>';$('history').querySelectorAll('button').forEach(b=>b.onclick=()=>{window.openTrainingSession(b.dataset.session);});}
 function drawChart(){
  const id=$('exercise-select').value,ex=uniqueExercises.find(ex=>ex.id===id);
  const points=recordedSessions().filter(s=>s.entries[id]?.some(v=>v?.done)).map(s=>({
@@ -228,7 +255,7 @@ if(PUBLISHED_PROGRAM_ID&&publishedOverview){
  publishedOverview.textContent='Objetivo: mejorar banca, sentadilla y fondos. Cinco sesiones de lunes a viernes. Sábado y domingo, descanso o actividad suave.';
 }
 $('backup').onclick=()=>download(PROFILE.id+'-copia-'+today()+'.json',JSON.stringify(state,null,2),'application/json');
-$('export').onclick=()=>{const rows=[['Fecha','Día','Ejercicio','Serie','Bloque','Repeticiones objetivo','Kg','Reps realizadas','RPE pautado','RPE real','Completada']];for(const s of recordedSessions())for(const ex of routineFor(s).exercises)setsFor(ex).forEach((set,i)=>{const v=s.entries[ex.id]?.[i];if(v&&(v.kg!==''||v.reps!==''||(v.rpe??'')!==''||v.done))rows.push([s.date,s.day+1,ex.name,i+1,set.type,set.reps,v.kg,v.reps,recordIntensity(ex.targetRpe?.[i]),recordIntensity(v.rpe),v.done?'Sí':'No']);});if(rows.length===1){toast('Todavía no hay registros para descargar.');return;}download(PROFILE.id+'-historial.csv','\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8');};
+$('export').onclick=()=>{const rows=[['Fecha','Día','Ejercicio','Serie','Bloque','Repeticiones objetivo','Kg','Reps realizadas','RPE pautado','RPE real','Completada','En lugar de','Motivo del cambio']];for(const s of recordedSessions())for(const ex of routineFor(s).exercises){const swap=sessionSwaps(s,baseRoutineFor(s)).find(item=>item.id===ex.id);setsFor(ex).forEach((set,i)=>{const v=s.entries[ex.id]?.[i];if(v&&(v.kg!==''||v.reps!==''||(v.rpe??'')!==''||v.done))rows.push([s.date,s.day+1,ex.name,i+1,set.type,set.reps,v.kg,v.reps,recordIntensity(ex.targetRpe?.[i]),recordIntensity(v.rpe),v.done?'Sí':'No',swap?.original||'',swap?.reason||'']);});}if(rows.length===1){toast('Todavía no hay registros para descargar.');return;}download(PROFILE.id+'-historial.csv','\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8');};
 function validateBackup(data){if(data?.coachPlan&&Plan.belongsToProgram(data.coachPlan))Plan.upgrade(data.coachPlan);if(!PROFILE.acceptsAthlete(data?.athlete))throw Error('La copia no corresponde a '+PROFILE.name);validateBodyWeights(data.bodyWeights);if(data?.programStart&&!/^\d{4}-\d{2}-\d{2}$/.test(data.programStart))throw Error('Fecha de inicio inválida');if(!data||data.version!==1||!data.sessions||typeof data.sessions!=='object'||Array.isArray(data.sessions))throw Error('Formato incorrecto');const sessions=Object.entries(data.sessions);if(sessions.length>10000)throw Error('Copia demasiado grande');for(const [key,s]of sessions){if(!s||s.routineRevision!==Plan.REVISION||!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||!Number.isInteger(s.day)||s.day<0||s.day>=Plan.routineForRevision(s.routineRevision).length||key!==sessionKey(s)||typeof s.finished!=='boolean'||!s.entries||Array.isArray(s.entries))throw Error('Sesión inválida');if(s.plan)window.Cloud.validateDay(s.plan);validateExerciseSwaps(s,baseRoutineFor(s));const allowed=routineFor(s).exercises;for(const [id,arr]of Object.entries(s.entries)){const ex=allowed.find(e=>e.id===id);if(!ex||!Array.isArray(arr)||arr.length>setsFor(ex).length)throw Error('Ejercicio inválido');for(const v of arr){if(v===null)continue;if(v?.rpe!==undefined&&!Plan.RPE.includes(v.rpe))throw Error('RPE inválido');if(!v||typeof v.done!=='boolean'||!['kg','reps'].every(k=>v[k]===''||(typeof v[k]==='number'&&Number.isFinite(v[k])&&v[k]>=(k==='kg'&&ex.body?-2000:0)&&v[k]<=(k==='kg'?2000:1000)))||v.done&&v.kg==='')throw Error('Carga inválida');}}}}
 $('import').onchange=async event=>{
  const file=event.target.files[0];

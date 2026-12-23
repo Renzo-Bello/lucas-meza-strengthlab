@@ -14,6 +14,36 @@ Abre `index.html` o ejecuta `python3 -m http.server 8000` en la raíz. GitHub Pa
 
 El panel `coach.html` edita la pauta y publica `published-program.js` en el repositorio de Lucas con el permiso de GitHub del entrenador. Las sesiones ya registradas conservan una copia de su pauta.
 
+## Cambio de ejercicio
+
+En Registro, «Cambiar ejercicio» pide un motivo (está ocupada, no está en mi gimnasio, tengo poco tiempo, siento una molestia u otro) y ofrece alternativas en orden. Si la primera tampoco sirve, «Cambiar de nuevo» sigue por la siguiente. Con poco tiempo van primero los equipos que no requieren cargar discos. El cambio vale solo para esa sesión, conserva las series, repeticiones y RPE de la pauta, y está disponible antes de registrar series. El ejercicio original y el motivo aparecen en el historial, el reporte semanal, los CSV y Seguimiento en el panel del entrenador.
+
+| Ejercicio de la pauta | 1.ª opción | 2.ª opción | 3.ª opción |
+| --- | --- | --- | --- |
+| Dominadas en clúster, lastradas y back-off | Dominadas asistidas | Jalón agarre neutro | Jalón unilateral |
+| Dominadas con peso corporal o lastre | Dominadas asistidas | Jalón al pecho | Jalón unilateral |
+| Remo unilateral en máquina | Remo con mancuernas, pecho apoyado | Remo en polea | Remo T |
+| Remo T | Remo unilateral en máquina | Remo en polea | Remo con mancuernas, pecho apoyado |
+| Jalón al pecho | Jalón unilateral | Pullover en polea | Jalón agarre cerrado |
+| Jalón agarre cerrado | Jalón unilateral | Dominadas asistidas | Jalón al pecho |
+| Curl en banco inclinado | Curl en polea | Curl predicador | Curl martillo |
+| Curl martillo | Curl martillo con cuerda | Curl inverso con barra Z | Curl en banco inclinado |
+| Face pull | Pec deck inverso | Pájaros con mancuernas | Pájaros en polea |
+| Banca Bilbo y banca plana | Banca en Smith | Press plano con mancuernas | Press de pecho en máquina |
+| Fondos (todas las variantes) | Fondos en máquina | Press declinado en Smith | Banca agarre cerrado |
+| Pec deck | Cruce de poleas | Press inclinado en Smith | Aperturas con mancuernas |
+| Press inclinado con mancuernas | Press inclinado en Smith | Press inclinado en máquina | Press inclinado con barra |
+| Press militar unilateral | Press de hombros en máquina | Press militar con mancuernas | Press landmine |
+| Extensión de tríceps con barra | Tríceps en máquina | Tríceps sobre la cabeza con mancuerna | Tríceps con cuerda |
+| Press francés con barra Z | Press francés con mancuernas | Tríceps sobre la cabeza en polea | Tríceps en máquina |
+| Sentadilla low bar y con tempo | Sentadilla en Smith | Sentadilla hack | Prensa |
+| Peso muerto rumano | Rumano con mancuernas | Rumano en Smith | Extensión de cadera a 45° |
+| Curl femoral sentado | Curl femoral tumbado | Curl femoral en polea | Curl femoral con balón |
+| Extensión de cuádriceps | Prensa con pies bajos | Sentadilla goblet | Extensión en polea |
+| Aductores | Aductor en polea | Sentadilla sumo | Zancada lateral |
+
+Una alternativa que ya está en la sesión del día no se ofrece. Las listas están en `alternatives`, dentro de `exercise-swaps.js`. Para no invalidar registros guardados, cambia el orden o añade opciones en lugar de quitarlas. Las alternativas que no forman parte de la pauta muestran los músculos trabajados y una indicación, sin foto ni video.
+
 ## Recordatorios e instalación
 
 Inicio muestra la sesión de hoy, la próxima reunión de feedback y dos botones «Añadir al calendario». Lucas agrega los recordatorios una sola vez y el calendario del iPhone le avisa aunque la app esté cerrada:
